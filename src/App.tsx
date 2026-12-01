@@ -1,4 +1,4 @@
-import {useState, useCallback} from 'react';
+import {useState, useCallback, useEffect, useRef} from 'react';
 import {MapPin, Feather, Coffee, Tag} from 'lucide-react';
 import {AppMetrics, Bird, HotspotId, TabId} from './types/tagers';
 import {INITIAL_BIRDS} from './data/tagersData';
@@ -18,19 +18,79 @@ import {
 } from './components/Modals';
 import {DemoSimulatorBar} from './components/DemoSimulatorBar';
 
+const PROGRESS_STORAGE_KEY = 'tagers_cdmx_progress_v1';
+
+interface StoredProgress {
+  discoveredIds: number[];
+  userPoints: number;
+  popupCheckedIn: boolean;
+  userIsRewardsMember: boolean;
+}
+
+function loadStoredProgress(): StoredProgress {
+  try {
+    const raw = window.localStorage.getItem(PROGRESS_STORAGE_KEY);
+    if (!raw) {
+      return {
+        discoveredIds: [],
+        userPoints: 0,
+        popupCheckedIn: false,
+        userIsRewardsMember: false,
+      };
+    }
+    const parsed = JSON.parse(raw) as Partial<StoredProgress>;
+    const discoveredIds = Array.isArray(parsed.discoveredIds)
+      ? parsed.discoveredIds.filter(
+          (id): id is number => Number.isInteger(id) && id >= 1 && id <= 6,
+        )
+      : [];
+    const userPoints =
+      typeof parsed.userPoints === 'number' &&
+      Number.isFinite(parsed.userPoints) &&
+      parsed.userPoints >= 0
+        ? parsed.userPoints
+        : 0;
+    return {
+      discoveredIds,
+      userPoints,
+      popupCheckedIn: Boolean(parsed.popupCheckedIn),
+      userIsRewardsMember: Boolean(parsed.userIsRewardsMember),
+    };
+  } catch {
+    return {
+      discoveredIds: [],
+      userPoints: 0,
+      popupCheckedIn: false,
+      userIsRewardsMember: false,
+    };
+  }
+}
+
 export default function App() {
+  const initialProgressRef = useRef<StoredProgress | null>(null);
+  if (initialProgressRef.current === null) {
+    initialProgressRef.current = loadStoredProgress();
+  }
+  const initialProgress = initialProgressRef.current;
+
   const [activeTab, setActiveTab] = useState<TabId>('tab-map');
   const [birds, setBirds] = useState<Bird[]>(() =>
-    INITIAL_BIRDS.map((b) => ({...b})),
+    INITIAL_BIRDS.map((b) =>
+      initialProgress.discoveredIds.includes(b.id)
+        ? {...b, discovered: true, photoUrl: 'simulated_photo'}
+        : {...b},
+    ),
   );
   const [isPopupOpen, setIsPopupOpen] = useState(true);
-  const [userIsRewardsMember, setUserIsRewardsMember] = useState(false);
-  const [userPoints, setUserPoints] = useState(0);
+  const [userIsRewardsMember, setUserIsRewardsMember] = useState(
+    initialProgress.userIsRewardsMember,
+  );
+  const [userPoints, setUserPoints] = useState(initialProgress.userPoints);
   const [selectedHotspotId, setSelectedHotspotId] = useState<HotspotId | null>(null);
   const [isMapZoomed, setIsMapZoomed] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [district, setDistrict] = useState('Parque Tlacoquemécatl — Del Valle');
-  const [popupCheckedIn, setPopupCheckedIn] = useState(false);
+  const [popupCheckedIn, setPopupCheckedIn] = useState(initialProgress.popupCheckedIn);
 
   const [metrics, setMetrics] = useState<AppMetrics>({
     qrScans: 1428,
@@ -53,6 +113,7 @@ export default function App() {
 
   // Non-blocking toast banner
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const hasProcessedQrParamsRef = useRef(false);
 
   const triggerToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -60,6 +121,89 @@ export default function App() {
       setToastMsg((current) => (current === msg ? null : current));
     }, 3200);
   }, []);
+
+  // Persist progress in localStorage across QR scans and reloads
+  useEffect(() => {
+    try {
+      const payload: StoredProgress = {
+        discoveredIds: birds.filter((b) => b.discovered).map((b) => b.id),
+        userPoints,
+        popupCheckedIn,
+        userIsRewardsMember,
+      };
+      window.localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      // Ignore storage quota or private mode restrictions
+    }
+  }, [birds, userPoints, popupCheckedIn, userIsRewardsMember]);
+
+  // Process physical QR URL query parameters (?pajaro=1..6 or ?popup=1) on load
+  useEffect(() => {
+    if (hasProcessedQrParamsRef.current) return;
+    hasProcessedQrParamsRef.current = true;
+
+    const url = new URL(window.location.href);
+    const pajaroParam = url.searchParams.get('pajaro');
+    const popupParam = url.searchParams.get('popup');
+
+    if (!pajaroParam && !popupParam) return;
+
+    const stored = initialProgressRef.current ?? loadStoredProgress();
+    let handled = false;
+
+    if (pajaroParam && /^[1-6]$/.test(pajaroParam.trim())) {
+      const birdId = Number(pajaroParam.trim()) as Bird['id'];
+      const target = INITIAL_BIRDS.find((b) => b.id === birdId);
+      if (target) {
+        handled = true;
+        const alreadyDiscovered = stored.discoveredIds.includes(birdId);
+
+        setActiveTab('tab-map');
+        setSelectedHotspotId(birdId);
+        setIsMapZoomed(true);
+
+        if (!alreadyDiscovered) {
+          setBirds((prev) =>
+            prev.map((b) =>
+              b.id === birdId
+                ? {...b, discovered: true, photoUrl: b.photoUrl || 'simulated_photo'}
+                : b,
+            ),
+          );
+          setUserPoints((p) => p + 30);
+          setMetrics((m) => ({...m, qrScans: m.qrScans + 1}));
+          setSheetOpen(false);
+          setSuccessBirdName(target.name);
+          setShowSuccessModal(true);
+        } else {
+          setSheetOpen(true);
+          triggerToast(`¡Ya habías encontrado a ${target.name} (#${birdId})!`);
+        }
+      }
+    }
+
+    if (popupParam && (popupParam.trim() === '1' || popupParam.trim().toLowerCase() === 'true')) {
+      handled = true;
+      setActiveTab('tab-popup');
+      setSheetOpen(false);
+
+      if (!stored.popupCheckedIn) {
+        setPopupCheckedIn(true);
+        setUserPoints((p) => p + 100);
+        setMetrics((m) => ({...m, popupVisits: m.popupVisits + 1}));
+        triggerToast('¡Visita a Pop-Up TAGERS registrada! +100 pts');
+      } else {
+        triggerToast('¡Ya has registrado tu visita a la Pop-Up hoy!');
+      }
+    }
+
+    if (handled || url.searchParams.has('pajaro') || url.searchParams.has('popup')) {
+      url.searchParams.delete('pajaro');
+      url.searchParams.delete('popup');
+      const cleanUrl = `${url.pathname}${url.search}${url.hash}`;
+      window.history.replaceState({}, document.title, cleanUrl);
+    }
+  }, [triggerToast]);
 
   const switchTab = useCallback((tabId: TabId) => {
     setActiveTab(tabId);
@@ -213,6 +357,11 @@ export default function App() {
   }, [popupCheckedIn, triggerToast]);
 
   const handleResetDemoData = useCallback(() => {
+    try {
+      window.localStorage.removeItem(PROGRESS_STORAGE_KEY);
+    } catch {
+      // Ignore storage restrictions
+    }
     setBirds(INITIAL_BIRDS.map((b) => ({...b})));
     setUserIsRewardsMember(false);
     setUserPoints(0);
