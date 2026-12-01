@@ -1,0 +1,66 @@
+Build this multi-screen app with the following navigation flow.
+
+## Prototype Navigation Spec
+
+### Screens
+1. TAGERS — WebApp PWA Mapa Interactivo con Zoom 3.0x y Reset Limpio — Initial Screen
+2. TAGERS — WebApp PWA Mapa Interactivo con Zoom a Parcela
+3. TAGERS — WebApp PWA Mapa Interactivo con Zoom 3.0x Ultra Detalle
+4. TAGERS — WebApp Pop-Up & Actividades Activas/Pasivas
+5. TAGERS — WebApp PWA Gincana & Pop-Up CDMX
+6. TAGERS — WebApp Pop-Up & Actividades Activas/Pasivas
+7. TAGERS — WebApp PWA Gincana & Pop-Up CDMX
+8. TAGERS — WebApp Pop-Up Modo Pasivo & Recompensas Unificadas
+9. TAGERS — WebApp Pop-Up con Registro TAGERS Member y Bloqueo de QR
+
+### Navigation Flow
+- TAGERS — WebApp PWA Mapa Interactivo con Zoom a Parcela:
+  - Element (xpath: `//button[@id='nav-tab-map']`) → TAGERS — WebApp PWA Mapa Interactivo con Zoom 3.0x y Reset Limpio (none transition)
+  - Element (xpath: `//button[@id='nav-tab-adventure']`) → TAGERS — WebApp Pop-Up & Actividades Activas/Pasivas (none transition)
+  - Element (xpath: `//button[@id='nav-tab-rewards']`) → TAGERS — WebApp Pop-Up con Registro TAGERS Member y Bloqueo de QR (none transition)
+  - Element (xpath: `//div[@id='user-status-pill']`) → TAGERS — WebApp Pop-Up con Registro TAGERS Member y Bloqueo de QR (push transition)
+- TAGERS — WebApp Pop-Up & Actividades Activas/Pasivas:
+  - Element (xpath: `//button[@id='nav-tab-map']`) → TAGERS — WebApp PWA Mapa Interactivo con Zoom 3.0x y Reset Limpio (none transition)
+  - Element (xpath: `//button[@id='nav-tab-popup']`) → TAGERS — WebApp PWA Mapa Interactivo con Zoom a Parcela (none transition)
+  - Element (xpath: `//button[@id='nav-tab-rewards']`) → TAGERS — WebApp Pop-Up con Registro TAGERS Member y Bloqueo de QR (none transition)
+  - Element (xpath: `//div[@id='user-status-pill']`) → TAGERS — WebApp Pop-Up con Registro TAGERS Member y Bloqueo de QR (push transition)
+- TAGERS — WebApp Pop-Up con Registro TAGERS Member y Bloqueo de QR:
+  - Element (xpath: `//button[@id='nav-tab-map']`) → TAGERS — WebApp PWA Mapa Interactivo con Zoom 3.0x y Reset Limpio (none transition)
+  - Element (xpath: `//button[@id='nav-tab-adventure']`) → TAGERS — WebApp Pop-Up & Actividades Activas/Pasivas (none transition)
+  - Element (xpath: `//button[@id='nav-tab-popup']`) → TAGERS — WebApp PWA Mapa Interactivo con Zoom a Parcela (none transition)
+- TAGERS — WebApp PWA Gincana & Pop-Up CDMX:
+  - Element (xpath: `//button[@id='nav-tab-map']`) → TAGERS — WebApp PWA Gincana & Pop-Up CDMX (none transition)
+  - Element (xpath: `//button[@id='nav-tab-adventure']`) → TAGERS — WebApp Pop-Up & Actividades Activas/Pasivas (none transition)
+  - Element (xpath: `//button[@id='nav-tab-popup']`) → TAGERS — WebApp Pop-Up & Actividades Activas/Pasivas (none transition)
+- TAGERS — WebApp PWA Mapa Interactivo con Zoom 3.0x Ultra Detalle:
+  - Element (xpath: `//button[@id='nav-tab-popup']`) → TAGERS — WebApp PWA Mapa Interactivo con Zoom a Parcela (none transition)
+  - Element (xpath: `//button[@id='nav-tab-adventure']`) → TAGERS — WebApp Pop-Up & Actividades Activas/Pasivas (none transition)
+  - Element (xpath: `//button[@id='nav-tab-rewards']`) → TAGERS — WebApp Pop-Up con Registro TAGERS Member y Bloqueo de QR (none transition)
+  - Element (xpath: `//button[contains(@class, 'hotspot-5')]`) → TAGERS — WebApp PWA Mapa Interactivo con Zoom 3.0x y Reset Limpio (push transition)
+  - Element (xpath: `//button[contains(@class, 'hotspot-7')]`) → TAGERS — WebApp PWA Mapa Interactivo con Zoom a Parcela (push transition)
+  - Element (xpath: `//div[@id='user-status-pill']`) → TAGERS — WebApp Pop-Up con Registro TAGERS Member y Bloqueo de QR (push transition)
+- TAGERS — WebApp PWA Mapa Interactivo con Zoom 3.0x y Reset Limpio:
+  - Element (xpath: `//button[@id='nav-tab-popup']`) → TAGERS — WebApp PWA Mapa Interactivo con Zoom a Parcela (none transition)
+  - Element (xpath: `//button[@id='nav-tab-adventure']`) → TAGERS — WebApp Pop-Up & Actividades Activas/Pasivas (none transition)
+  - Element (xpath: `//button[@id='nav-tab-rewards']`) → TAGERS — WebApp Pop-Up con Registro TAGERS Member y Bloqueo de QR (none transition)
+  - Element (xpath: `//button[@id='btn-reset-map-zoom']`) → TAGERS — WebApp PWA Mapa Interactivo con Zoom 3.0x Ultra Detalle (none transition)
+  - Element (xpath: `//button[contains(@class, 'hotspot-1')]`) → TAGERS — WebApp Pop-Up Modo Pasivo & Recompensas Unificadas (push transition)
+  - Element (xpath: `//button[contains(@class, 'hotspot-7')]`) → TAGERS — WebApp PWA Mapa Interactivo con Zoom a Parcela (push transition)
+  - Element (xpath: `//div[@id='user-status-pill']`) → TAGERS — WebApp Pop-Up con Registro TAGERS Member y Bloqueo de QR (push transition)
+- TAGERS — WebApp PWA Gincana & Pop-Up CDMX:
+  - Element (xpath: `//button[@id='nav-tab-popup']`) → TAGERS — WebApp Pop-Up & Actividades Activas/Pasivas (none transition)
+  - Element (xpath: `//button[@id='nav-tab-adventure']`) → TAGERS — WebApp Pop-Up & Actividades Activas/Pasivas (none transition)
+  - Element (xpath: `//button[@id='nav-tab-rewards']`) → TAGERS — WebApp PWA Gincana & Pop-Up CDMX (none transition)
+  - Element (xpath: `//div[@id='user-status-pill']`) → TAGERS — WebApp PWA Gincana & Pop-Up CDMX (push transition)
+- TAGERS — WebApp Pop-Up & Actividades Activas/Pasivas:
+  - Element (xpath: `//button[@id='nav-tab-map']`) → TAGERS — WebApp PWA Gincana & Pop-Up CDMX (none transition)
+  - Element (xpath: `//button[@id='nav-tab-adventure']`) → TAGERS — WebApp Pop-Up & Actividades Activas/Pasivas (none transition)
+  - Element (xpath: `//button[@id='nav-tab-rewards']`) → TAGERS — WebApp PWA Gincana & Pop-Up CDMX (none transition)
+  - Element (xpath: `//div[@id='user-status-pill']`) → TAGERS — WebApp PWA Gincana & Pop-Up CDMX (push transition)
+- TAGERS — WebApp Pop-Up Modo Pasivo & Recompensas Unificadas:
+  - Element (xpath: `//button[@id='nav-tab-map']`) → TAGERS — WebApp PWA Mapa Interactivo con Zoom 3.0x y Reset Limpio (none transition)
+  - Element (xpath: `//button[@id='nav-tab-adventure']`) → TAGERS — WebApp Pop-Up & Actividades Activas/Pasivas (none transition)
+  - Element (xpath: `//button[@id='nav-tab-rewards']`) → TAGERS — WebApp Pop-Up con Registro TAGERS Member y Bloqueo de QR (none transition)
+  - Element (xpath: `//div[@id='user-status-pill']`) → TAGERS — WebApp Pop-Up con Registro TAGERS Member y Bloqueo de QR (push transition)
+
+Make sure the screen are connected as defined in the navigation flow.

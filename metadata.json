@@ -1,0 +1,6 @@
+{
+  "name": "TAGERS — Gincana & Pop-Up CDMX",
+  "description": "WebApp PWA interactiva de TAGERS en Parque Tlacoquemécatl, CDMX: mapa con zoom 3.0x, búsqueda de los 6 pajaritos, actividades activas/pasivas de la Pop-Up y recompensas TAGERS Member.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}

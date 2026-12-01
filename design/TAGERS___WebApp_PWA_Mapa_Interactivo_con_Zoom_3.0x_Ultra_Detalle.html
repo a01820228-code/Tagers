@@ -1,0 +1,1642 @@
+<!DOCTYPE html><html class="h-full bg-stone-900" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TAGERS — Pequeños encuentros, grandes recuerdos</title>
+<!-- Tailwind CSS v3 CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Merriweather (Serif Editorial Brand) & Plus Jakarta Sans / Quicksand -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- FontAwesome Icons for clean UI cues -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<!-- Tailwind Configuration with TAGERS Brand Palette & Theme tokens -->
+<script id="tailwind-config">
+    tailwind.config = {theme: {extend: {colors: {tagers: {plum: "#5A2D3F", olive: "#8F993E", mustard: "#F9B233", terracotta: "#C84630", cream: "#FCF0E6", softblue: "#A5BDD2", mauve: "#894B52", darkplum: "#3e1d2a"}, "tertiary-fixed": "#ffddaf", "on-surface": "#201b15", surface: "#fff8f4", "on-secondary-fixed-variant": "#67384a", "surface-container-highest": "#ece0d7", "outline-variant": "#c8c8b4", "on-secondary-fixed": "#340d1f", "secondary-container": "#febdd3", "on-primary-fixed-variant": "#444b00", outline: "#787867", "on-surface-variant": "#474839", tertiary: "#805600", "on-tertiary-fixed": "#281800", "on-error": "#ffffff", "error-container": "#ffdad6", "primary-fixed": "#dfea85", "on-primary-fixed": "#1a1e00", error: "#ba1a1a", background: "#fff8f4", "primary-container": "#8f993e", "inverse-on-surface": "#fbefe5", "on-primary": "#ffffff", "primary-fixed-dim": "#c3ce6c", "surface-bright": "#fff8f4", "on-tertiary": "#ffffff", "surface-dim": "#e3d8ce", "inverse-primary": "#c3ce6c", "surface-tint": "#5b6409", "surface-container-high": "#f2e6dc", "on-tertiary-container": "#3d2700", "secondary-fixed-dim": "#f5b5cb", secondary: "#824f62", primary: "#5b6409", "secondary-fixed": "#ffd9e4", "surface-container": "#f8ece2", "on-error-container": "#93000a", "surface-container-lowest": "#ffffff", "surface-container-low": "#fef2e8", "on-secondary-container": "#7b495c", "inverse-surface": "#362f29", "on-primary-container": "#292e00", "on-tertiary-fixed-variant": "#614000", "on-secondary": "#ffffff", "tertiary-container": "#c58700", "on-background": "#201b15", "surface-variant": "#ece0d7", "tertiary-fixed-dim": "#ffba43"}, fontFamily: {serif: ["Merriweather", "Georgia", "serif"], sans: ["\"Plus Jakarta Sans\"", "Quicksand", "sans-serif"], headline: ["Merriweather"], display: ["Merriweather"], body: ["Plus Jakarta Sans"], label: ["Plus Jakarta Sans"]}, boxShadow: {warm: "0 10px 25px -5px rgba(90, 45, 63, 0.15), 0 8px 10px -6px rgba(90, 45, 63, 0.1)", floating: "0 20px 30px -10px rgba(90, 45, 63, 0.25)"}, fontSize: {}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}}}}
+  </script>
+<!-- BEGIN: Custom Styling Tags -->
+<style data-purpose="custom-animations">
+    @keyframes gentle-flutter {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(2deg); }
+    }
+    @keyframes radar-pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(249, 178, 51, 0.7); }
+      70% { transform: scale(1.15); box-shadow: 0 0 0 14px rgba(249, 178, 51, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(249, 178, 51, 0); }
+    }
+    @keyframes badge-pop {
+      0% { transform: scale(0.6); opacity: 0; }
+      80% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-flutter {
+      animation: gentle-flutter 3.5s ease-in-out infinite;
+    }
+    .animate-radar {
+      animation: radar-pulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+    }
+    .animate-pop {
+      animation: badge-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    /* Hide scrollbars for clean mobile app feel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth organic map container zooming transition */
+    #map-zoom-target {
+      transition: transform 0.75s cubic-bezier(0.25, 1, 0.5, 1);
+      transform-origin: center center;
+      will-change: transform;
+    }
+  </style>
+<style data-purpose="map-hotspots">
+    /* Hotspot positions aligned precisely to illustrated map artwork circles */
+    .hotspot-1 { left: 62.7%; top: 87.4%; }
+    .hotspot-2 { left: 74.8%; top: 56.4%; }
+    .hotspot-3 { left: 56.6%; top: 24.8%; }
+    .hotspot-4 { left: 31.3%; top: 18.6%; }
+    .hotspot-5 { left: 18.8%; top: 43.8%; }
+    .hotspot-6 { left: 31.2%; top: 87.2%; }
+    .hotspot-7 { left: 43.8%; top: 66.5%; }
+  </style>
+<!-- END: Custom Styling Tags -->
+</head>
+<body class="h-full text-stone-800 antialiased font-sans flex flex-col justify-center items-center p-0 md:py-6 md:px-4 bg-gradient-to-br from-stone-900 via-stone-800 to-stone-950">
+<!-- BEGIN: Main App Container Frame (Mobile Simulator & Responsive Viewport) -->
+<div class="relative w-full max-w-[430px] h-full md:h-[900px] bg-tagers-cream md:rounded-[44px] shadow-2xl overflow-hidden flex flex-col border-0 md:border-[10px] md:border-stone-900 transition-all duration-300" id="device-container">
+<!-- BEGIN: MainHeader -->
+<header class="bg-tagers-olive text-white shrink-0 shadow-md relative z-30 select-none">
+<!-- Status pill & District notification bar -->
+<div class="px-4 py-1.5 bg-stone-900/15 flex items-center justify-between text-[11px] font-medium tracking-wide">
+<span class="flex items-center gap-1.5">
+<span class="inline-block w-2 h-2 rounded-full bg-tagers-mustard animate-pulse"></span>
+<span id="header-district-text">Roma — Condesa · Quedan 5 días</span>
+</span>
+<button class="hover:text-tagers-mustard transition flex items-center gap-1 bg-black/20 px-2 py-0.5 rounded-full text-[10px]" onclick="toggleAdminModal(true)" title="Panel Administrativo &amp; BI">
+<i class="fa-solid fa-chart-pie text-[9px]"></i> BI / Demo
+        </button>
+</div>
+<!-- Main brand row -->
+<div class="px-4 py-2.5 flex items-center justify-between">
+<div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('tab-map')">
+<!-- TAGERS Bird Silhouette Logo -->
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-inner text-tagers-plum">
+<svg class="w-5 h-5 fill-current animate-flutter" viewBox="0 0 24 24">
+<path d="M21.5,12.5 C20.8,11.3 19.3,10.6 18,10.9 C17.3,9.4 15.8,8.4 14.1,8.4 C13.7,8.4 13.3,8.5 13,8.6 C12.6,6.3 10.5,4.5 8,4.5 C5.2,4.5 3,6.7 3,9.5 C3,9.9 3.1,10.3 3.2,10.6 C2,11.4 1.2,12.8 1.2,14.4 C1.2,16.9 3.2,18.9 5.7,18.9 L18.5,18.9 C20.4,18.9 22,17.3 22,15.4 C22,14.3 21.8,13.3 21.5,12.5 Z M8.5,8.8 C8.8,8.8 9.1,9.1 9.1,9.4 C9.1,9.7 8.8,10 8.5,10 C8.2,10 7.9,9.7 7.9,9.4 C7.9,9.1 8.2,8.8 8.5,8.8 Z"></path>
+</svg>
+</div>
+<div>
+<h1 class="font-serif tracking-wider text-base font-bold leading-none text-white flex items-center gap-1.5">
+              TAGERS
+              <span class="text-[9px] font-sans font-semibold tracking-widest px-1.5 py-0.5 bg-tagers-plum text-white rounded uppercase">CDMX</span>
+</h1>
+<p class="text-[10px] text-white/80 font-serif italic">Pequeños encuentros, grandes recuerdos</p>
+</div>
+</div>
+<!-- User profile badge -->
+<div class="flex items-center gap-2 bg-white/15 backdrop-blur-sm rounded-full pl-2 pr-3 py-1 cursor-pointer hover:bg-white/20 transition" id="user-status-pill" onclick="toggleUserRewardsState()">
+<div class="w-5 h-5 rounded-full bg-tagers-mustard text-tagers-darkplum flex items-center justify-center text-[10px] font-bold">
+<i class="fa-solid fa-gift"></i>
+</div>
+<div class="text-right">
+<div class="text-[10px] font-bold leading-none" id="user-role-label">Invitado</div>
+<div class="text-[9px] text-white/80 leading-none" id="user-points-label">0 pts</div>
+</div>
+</div>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: MainContent Area -->
+<main class="flex-1 relative overflow-y-auto no-scrollbar bg-tagers-cream flex flex-col">
+<!-- ============================================== -->
+<!-- SCREEN 1: MAPA INTERACTIVO (CANVAS DEL PARQUE)  -->
+<!-- ============================================== -->
+<section class="screen-view flex-1 flex flex-col relative w-full h-full hidden" id="screen-map">
+<!-- Contextual Bar: Pop-Up Status, Real-Time Hours & Quick Switch -->
+<div class="px-3.5 py-2 bg-white/95 backdrop-blur-md border-b border-stone-200/80 flex items-center justify-between text-xs shrink-0 z-20 shadow-xs">
+<div class="flex flex-col gap-0.5 min-w-0 pr-2">
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-tagers-olive/20 text-tagers-olive flex items-center gap-1 shrink-0" id="popup-status-badge"><span class="w-1.5 h-1.5 rounded-full bg-tagers-olive animate-ping"></span> Abierta ahora</span>
+<span class="text-[10px] font-medium text-stone-500 truncate" id="popup-live-hours-summary">Jue - Dom: 14:00 - 18:00</span>
+</div>
+<span class="text-[11px] text-stone-600 truncate max-w-[210px] font-serif italic" id="popup-status-banner-text">✨ ¡Pop-Up abierta (14:00 - 18:00)!&nbsp;</span>
+</div>
+<!-- Quick Toggle for Pop-Up State -->
+<button class="text-[11px] font-semibold text-tagers-plum hover:text-tagers-terracotta transition flex items-center gap-1.5 bg-stone-100 hover:bg-stone-200 px-2.5 py-1.5 rounded-lg border border-stone-200 shrink-0" onclick="togglePopupState()" title="Conmutar entre Modo Activo y Modo Pasivo">
+<i class="fa-solid fa-toggle-on text-tagers-olive" id="popup-switch-icon"></i>
+<span class="text-[10px] font-bold" id="popup-switch-label">Modo Activo</span>
+</button>
+</div>
+<!-- Map Graphics Wrapper with Zoom/Pan Transformation -->
+<div class="relative flex-1 bg-tagers-cream overflow-hidden flex items-center justify-center select-none" id="map-viewport">
+<!-- Park Map Target Layer with Smooth Transform -->
+<div class="relative w-full aspect-[2178/1685] max-w-full flex items-center justify-center p-2" id="map-zoom-target" style="transform: scale(1) translate(0px, 0px);">
+<!-- Active Pop-Up Map Image (IMAGE_23: Recurso 1@4x.png con casita y tickets) -->
+<img alt="Mapa Interactivo TAGERS Pop-Up Abierta" class="w-full h-full object-contain transition-opacity duration-300 absolute inset-0 m-auto drop-shadow-sm pointer-events-none opacity-100" id="map-img-active" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDG92W22zLSvprRc1kL6js1fmgXAo4LTjA9djKZrtzptnSiChMOfQQ80bMinCMj_wOFvgvwweGwMnKhXbzmyHoY6FsKMWGjiTSZSVoOm_P3_ikriqkzn7v8dZxvQNYAcNfb28f3cvAYqI9SxHXexMipVjnrZzXlnkxhmRkieY37IkZVo7r-Rg96xzs6gGHjy350ZI-IvYlI0_dm4XRteivlAJbJg4xIaBBJoU9gXOanPSV1UwjRuP0woQ">
+<!-- Passive Pop-Up Map Image (IMAGE_22: Recurso 2@4x.png sin casita de regalos ni tickets) -->
+<img alt="Mapa Interactivo TAGERS Pop-Up Cerrada" class="w-full h-full object-contain transition-opacity duration-300 absolute inset-0 m-auto drop-shadow-sm pointer-events-none opacity-0" id="map-img-passive" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSzKTWfjq2K2PjFLffKKtPepKEFFyzPncpnVPTCGHQJ8Wtq9-Al8ViVY00qiusPwbPwIR2i4Dzh6g6wQSCrg8oYyaUjtfqk7uhnHmt-ZJMDD-9IbAYW3AIaIIPMhWtDpl-gJ-ZdBn-9kJwsFoYx0RVOYOLV_pRI10wLe-uHVggVAb9lrPHvQLXC9uZIxaPbs4HMUD2-K5CY-oi87tHaBLbW-DxoxqGe_H5HoJesPubMOMmSstkQIpKDg">
+<!-- 7 FULL CLICKABLE GREEN GARDEN ZONES / ISLAND PUSH BUTTONS -->
+<!-- Zone 1 (Station 1: Bipli - Lower right green island) -->
+<button aria-label="Pajarito 1: Bipli" class="hotspot-node hotspot-1 hotspot-zone -translate-x-1/2 -translate-y-1/2 z-20 active:scale-95 active:translate-y-1 active:bg-[#3f4a14]/25 hover:bg-white/10" data-id="1" onclick="selectHotspot(1)" style="position: absolute; left: 65%; top: 81%; width: 33%; height: 26%; clip-path: polygon(42% 4%, 97% 2%, 96% 72%, 76% 87%, 3% 97%, 18% 70%, 35% 25%); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; outline: none; background: transparent; transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.12s, filter 0.12s;" title="Pajarito 1: Bipli"></button>
+<!-- Zone 2 (Station 2: Uppi - Mid-right vertical green island) -->
+<button aria-label="Pajarito 2: Uppi" class="hotspot-node hotspot-2 hotspot-zone -translate-x-1/2 -translate-y-1/2 z-20 active:scale-95 active:translate-y-1 active:bg-[#3f4a14]/25 hover:bg-white/10" data-id="2" onclick="selectHotspot(2)" style="position: absolute; left: 79%; top: 44%; width: 26%; height: 38%; clip-path: polygon(48% 0%, 98% 18%, 68% 90%, 12% 98%, 0% 90%, 48% 68%, 46% 22%); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; outline: none; background: transparent; transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.12s, filter 0.12s;" title="Pajarito 2: Uppi"></button>
+<!-- Zone 3 (Station 3: Fluff - Upper-right green island) -->
+<button aria-label="Pajarito 3: Fluff" class="hotspot-node hotspot-3 hotspot-zone -translate-x-1/2 -translate-y-1/2 z-20 active:scale-95 active:translate-y-1 active:bg-[#3f4a14]/25 hover:bg-white/10" data-id="3" onclick="selectHotspot(3)" style="position: absolute; left: 64%; top: 20%; width: 32%; height: 32%; clip-path: polygon(18% 0%, 94% 45%, 72% 97%, 38% 68%, 0% 12%); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; outline: none; background: transparent; transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.12s, filter 0.12s;" title="Pajarito 3: Fluff"></button>
+<!-- Zone 4 (Station 4: Piku - Upper-left green island) -->
+<button aria-label="Pajarito 4: Piku" class="hotspot-node hotspot-4 hotspot-zone -translate-x-1/2 -translate-y-1/2 z-20 active:scale-95 active:translate-y-1 active:bg-[#3f4a14]/25 hover:bg-white/10" data-id="4" onclick="selectHotspot(4)" style="position: absolute; left: 31%; top: 18%; width: 38%; height: 26%; clip-path: polygon(87% 0%, 98% 30%, 53% 86%, 42% 86%, 0% 48%, 15% 18%); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; outline: none; background: transparent; transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.12s, filter 0.12s;" title="Pajarito 4: Piku"></button>
+<!-- Zone 5 (Station 5: Noki - Mid-left green island) -->
+<button aria-label="Pajarito 5: Noki" class="hotspot-node hotspot-5 hotspot-zone -translate-x-1/2 -translate-y-1/2 z-20 active:scale-95 active:translate-y-1 active:bg-[#3f4a14]/25 hover:bg-white/10" data-id="5" onclick="selectHotspot(5)" style="position: absolute; left: 20%; top: 49%; width: 28%; height: 38%; clip-path: polygon(30% 0%, 82% 16%, 92% 58%, 38% 99%, 0% 86%, 2% 28%); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; outline: none; background: transparent; transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.12s, filter 0.12s;" title="Pajarito 5: Noki"></button>
+<!-- Zone 6 (Station 6: Luppi - Lower-left green island) -->
+<button aria-label="Pajarito 6: Luppi" class="hotspot-node hotspot-6 hotspot-zone -translate-x-1/2 -translate-y-1/2 z-20 active:scale-95 active:translate-y-1 active:bg-[#3f4a14]/25 hover:bg-white/10" data-id="6" onclick="selectHotspot(6)" style="position: absolute; left: 34%; top: 80%; width: 32%; height: 27%; clip-path: polygon(36% 0%, 95% 44%, 73% 98%, 15% 97%, 0% 70%, 14% 18%); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; outline: none; background: transparent; transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.12s, filter 0.12s;" title="Pajarito 6: Luppi"></button>
+<!-- Zone 7 (Station 7: Pop-Up Central TAGERS) -->
+<button aria-label="Punto 7: Pop-Up Central TAGERS" class="hotspot-node hotspot-7 hotspot-zone -translate-x-1/2 -translate-y-1/2 z-25 active:scale-95 active:translate-y-1 active:bg-[#3f4a14]/25 hover:bg-white/10" data-id="7" onclick="selectHotspot(7)" style="position: absolute; left: 49%; top: 49%; width: 38%; height: 42%; clip-path: polygon(34% 0%, 65% 2%, 98% 34%, 92% 70%, 52% 99%, 18% 85%, 2% 48%, 5% 20%); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; outline: none; background: transparent; transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.12s, filter 0.12s;" title="Punto 7: Pop-Up Central TAGERS"></button>
+</div>
+<!-- Floating Quick Navigation Controls in Map Viewport (Overview & Parcel focus) -->
+<div class="absolute top-3 inset-x-3 z-30 flex items-center justify-between pointer-events-none" id="map-zoom-controls-wrapper">
+<!-- Dynamic Button to re-focus or focus selected parcel at 3.0x -->
+<button class="bg-white/95 hover:bg-white text-stone-800 shadow-md border border-stone-200/90 rounded-full px-3 py-1.5 text-[11px] font-bold flex items-center gap-1.5 transition-all opacity-0 pointer-events-none backdrop-blur-sm" id="btn-focus-parcel" onclick="focusCurrentParcel()">
+<i class="fa-solid fa-magnifying-glass text-tagers-plum text-xs"></i>
+<span id="btn-focus-parcel-text">🔍 Ver parcela</span>
+</button>
+<!-- Full map reset button (1.0x view) -->
+<button class="bg-white/95 hover:bg-white text-stone-800 shadow-md border border-stone-200/90 rounded-full px-3 py-1.5 text-[11px] font-bold flex items-center gap-1.5 transition-all opacity-0 pointer-events-none backdrop-blur-sm ml-auto" id="btn-reset-map-zoom" onclick="resetMapZoom()">
+<span>🗺️</span> Ver mapa completo
+  </button>
+</div>
+</div>
+<!-- Floating Quick Status HUD Bar -->
+<div class="px-4 py-2 bg-gradient-to-t from-tagers-cream via-tagers-cream to-transparent">
+<div class="bg-white/90 backdrop-blur-md rounded-2xl p-3 shadow-warm border border-stone-200/70 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-xl bg-tagers-plum/10 text-tagers-plum flex items-center justify-center text-lg font-bold">
+<span id="hud-found-count">0</span><span class="text-xs text-stone-400">/6</span>
+</div>
+<div>
+<h4 class="text-xs font-bold text-stone-900 leading-tight" id="hud-status-title">Aventura Iniciada</h4>
+<p class="text-[11px] text-stone-500" id="hud-status-subtitle">Toca un pajarito en el mapa para buscarlo</p>
+</div>
+</div>
+<button class="bg-tagers-olive hover:bg-tagers-olive/90 text-white text-xs font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 shadow-sm" onclick="openClosestBird()">
+<i class="fa-solid fa-compass"></i> Siguiente
+            </button>
+</div>
+</div>
+<!-- SLIDE-UP BOTTOM SHEET: Pajarito Details Card (Dynamically displayed) -->
+<div class="absolute inset-x-0 bottom-0 z-40 bg-white rounded-t-3xl shadow-floating border-t border-stone-100 p-5 transform transition-transform duration-300 ease-out translate-y-full" id="hotspot-detail-sheet">
+<div class="w-12 h-1.5 bg-stone-300 rounded-full mx-auto mb-3 cursor-pointer" onclick="closeHotspotSheet()"></div>
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-2xl bg-tagers-mustard/20 flex items-center justify-center text-xl text-tagers-plum border border-tagers-mustard/30 shadow-inner" id="sheet-avatar-bg">
+<i class="fa-solid fa-dove text-tagers-plum" id="sheet-bird-icon"></i>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-tagers-plum text-white" id="sheet-badge-id">Pajarito #6</span>
+<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-stone-100 text-stone-600" id="sheet-status-tag">Pendiente de captura</span>
+</div>
+<h3 class="font-serif text-lg font-bold text-stone-900 leading-tight mt-0.5" id="sheet-title">Luppi</h3>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-stone-100 text-stone-400 hover:text-stone-700 flex items-center justify-center" onclick="closeHotspotSheet()">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+<p class="text-xs text-stone-600 leading-relaxed bg-tagers-cream/60 p-3 rounded-xl border border-stone-200/50 mb-3 italic" id="sheet-clue"><em>"Hacia la entrada suroeste, en una horqueta baja ideal para quienes caminan con su mascota."</em></p>
+<div class="flex items-center justify-between text-[11px] text-stone-500 mb-4 px-1">
+<span class="flex items-center gap-1.5"><i class="fa-solid fa-person-walking text-tagers-olive"></i> <span id="sheet-distance">65 m</span></span>
+<span class="flex items-center gap-1.5"><i class="fa-solid fa-award text-tagers-mustard"></i> +30 pts TAGERS</span>
+</div>
+<!-- Bottom Action Buttons in Sheet -->
+<div class="grid grid-cols-2 gap-2" id="sheet-action-container">
+<button onclick="openCameraModal()" class="col-span-2 bg-tagers-terracotta hover:bg-tagers-terracotta/90 text-white font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2 shadow-md transition">
+<i class="fa-solid fa-camera"></i> Validar / Capturar Pajarito
+            </button>
+</div>
+</div>
+</section>
+<!-- END SCREEN 1: MAPA -->
+<!-- ============================================== -->
+<!-- SCREEN 2: MI AVENTURA (PROGRESO & ÁLBUM)        -->
+<!-- ============================================== -->
+<section class="screen-view flex-1 flex flex-col p-4 space-y-4 hidden" id="screen-adventure">
+<!-- Header Summary Card -->
+<div class="bg-white rounded-3xl p-5 shadow-warm border border-stone-100 relative overflow-hidden">
+<div class="absolute right-0 top-0 w-32 h-32 bg-tagers-olive/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-bold uppercase tracking-wider text-tagers-olive">Tus logros</span>
+<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-tagers-plum/10 text-tagers-plum" id="adventure-reward-points-badge"><i class="fa-solid fa-coins text-tagers-mustard"></i> 0 Puntos</span>
+</div>
+<h2 class="font-serif text-2xl font-bold text-stone-900 leading-tight">6 Pajaritos de TAGERS</h2>
+<p class="text-xs text-stone-500 mt-1" id="adventure-progress-text">Has avistado 0 de 6 especies representativas en el parque Tlacoquemécatl.</p>
+<!-- Progress Bar -->
+<div class="mt-4">
+<div class="flex justify-between text-xs font-bold mb-1.5">
+<span>Progreso de captura</span>
+<span id="adventure-percentage-text">0%</span>
+</div>
+<div class="w-full h-3 bg-stone-100 rounded-full overflow-hidden p-0.5 border border-stone-200">
+<div class="h-full bg-gradient-to-r from-tagers-mustard via-tagers-olive to-tagers-terracotta rounded-full transition-all duration-500" id="adventure-progress-bar" style="width: 0%;"></div>
+</div>
+</div>
+<!-- 6 Birds Mini Status Avatar Row -->
+<div class="grid grid-cols-6 gap-2 mt-4 pt-4 border-t border-stone-100" id="bird-status-mini-row"><div class="flex flex-col items-center gap-1 cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-stone-200 text-stone-400 flex items-center justify-center font-bold text-xs border border-dashed border-stone-300">
+            1
+          </div>
+<span class="text-[9px] font-bold text-stone-600">#1</span>
+</div><div class="flex flex-col items-center gap-1 cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-stone-200 text-stone-400 flex items-center justify-center font-bold text-xs border border-dashed border-stone-300">
+            2
+          </div>
+<span class="text-[9px] font-bold text-stone-600">#2</span>
+</div><div class="flex flex-col items-center gap-1 cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-stone-200 text-stone-400 flex items-center justify-center font-bold text-xs border border-dashed border-stone-300">
+            3
+          </div>
+<span class="text-[9px] font-bold text-stone-600">#3</span>
+</div><div class="flex flex-col items-center gap-1 cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-stone-200 text-stone-400 flex items-center justify-center font-bold text-xs border border-dashed border-stone-300">
+            4
+          </div>
+<span class="text-[9px] font-bold text-stone-600">#4</span>
+</div><div class="flex flex-col items-center gap-1 cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-stone-200 text-stone-400 flex items-center justify-center font-bold text-xs border border-dashed border-stone-300">
+            5
+          </div>
+<span class="text-[9px] font-bold text-stone-600">#5</span>
+</div><div class="flex flex-col items-center gap-1 cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-stone-200 text-stone-400 flex items-center justify-center font-bold text-xs border border-dashed border-stone-300">
+            6
+          </div>
+<span class="text-[9px] font-bold text-stone-600">#6</span>
+</div></div>
+</div>
+<!-- Bird Cards Collection List -->
+<div class="space-y-3 pb-6">
+<h3 class="font-serif text-base font-bold text-stone-900 flex items-center justify-between">
+<span>Expedición de Parque</span>
+<span class="text-xs font-sans font-medium text-stone-400">Puntos 1 al 6</span>
+</h3>
+<div class="space-y-2.5" id="birds-list-container"><div class="bg-white p-3.5 rounded-2xl border border-stone-200/80 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-tagers-cream flex items-center justify-center text-sm border border-stone-200">
+<i class="fa-solid fa-dove text-stone-400"></i>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-stone-100 text-stone-400">#1</span>
+<span class="text-xs font-bold text-stone-900">Bipli</span>
+</div>
+<p class="text-[10px] text-stone-500 line-clamp-1 mt-0.5">Entre los frondosos laureles del sur, reposo contemplando a quienes pasean por el sendero arbolado.</p>
+</div>
+</div>
+<button onclick="switchTab('tab-map'); selectHotspot(1);" class="text-xs font-bold px-2.5 py-1.5 rounded-xl border border-stone-200 hover:bg-stone-50 transition text-stone-700">
+            Buscar
+          </button>
+</div><div class="bg-white p-3.5 rounded-2xl border border-stone-200/80 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-tagers-cream flex items-center justify-center text-sm border border-stone-200">
+<i class="fa-solid fa-dove text-stone-400"></i>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-stone-100 text-stone-400">#2</span>
+<span class="text-xs font-bold text-stone-900">Uppi</span>
+</div>
+<p class="text-[10px] text-stone-500 line-clamp-1 mt-0.5">Cerca de las bancas orientales que reciben el sol del amanecer, escucho las risas del quiosco.</p>
+</div>
+</div>
+<button onclick="switchTab('tab-map'); selectHotspot(2);" class="text-xs font-bold px-2.5 py-1.5 rounded-xl border border-stone-200 hover:bg-stone-50 transition text-stone-700">
+            Buscar
+          </button>
+</div><div class="bg-white p-3.5 rounded-2xl border border-stone-200/80 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-tagers-cream flex items-center justify-center text-sm border border-stone-200">
+<i class="fa-solid fa-dove text-stone-400"></i>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-stone-100 text-stone-400">#3</span>
+<span class="text-xs font-bold text-stone-900">Fluff</span>
+</div>
+<p class="text-[10px] text-stone-500 line-clamp-1 mt-0.5">En las ramas más altas del cuadrante noreste, vigilo las flores de jacaranda cuando empieza la primavera.</p>
+</div>
+</div>
+<button onclick="switchTab('tab-map'); selectHotspot(3);" class="text-xs font-bold px-2.5 py-1.5 rounded-xl border border-stone-200 hover:bg-stone-50 transition text-stone-700">
+            Buscar
+          </button>
+</div><div class="bg-white p-3.5 rounded-2xl border border-stone-200/80 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-tagers-cream flex items-center justify-center text-sm border border-stone-200">
+<i class="fa-solid fa-dove text-stone-400"></i>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-stone-100 text-stone-400">#4</span>
+<span class="text-xs font-bold text-stone-900">Piku</span>
+</div>
+<p class="text-[10px] text-stone-500 line-clamp-1 mt-0.5">Al costado norte, donde la brisa mueve las copas de los fresnos y se siente el olor a café tostado.</p>
+</div>
+</div>
+<button onclick="switchTab('tab-map'); selectHotspot(4);" class="text-xs font-bold px-2.5 py-1.5 rounded-xl border border-stone-200 hover:bg-stone-50 transition text-stone-700">
+            Buscar
+          </button>
+</div><div class="bg-white p-3.5 rounded-2xl border border-stone-200/80 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-tagers-cream flex items-center justify-center text-sm border border-stone-200">
+<i class="fa-solid fa-dove text-stone-400"></i>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-stone-100 text-stone-400">#5</span>
+<span class="text-xs font-bold text-stone-900">Noki</span>
+</div>
+<p class="text-[10px] text-stone-500 line-clamp-1 mt-0.5">En el sendero poniente de adoquines, escondido entre el follaje espeso que bordea la avenida.</p>
+</div>
+</div>
+<button onclick="switchTab('tab-map'); selectHotspot(5);" class="text-xs font-bold px-2.5 py-1.5 rounded-xl border border-stone-200 hover:bg-stone-50 transition text-stone-700">
+            Buscar
+          </button>
+</div><div class="bg-white p-3.5 rounded-2xl border border-stone-200/80 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-tagers-cream flex items-center justify-center text-sm border border-stone-200">
+<i class="fa-solid fa-dove text-stone-400"></i>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-stone-100 text-stone-400">#6</span>
+<span class="text-xs font-bold text-stone-900">Luppi</span>
+</div>
+<p class="text-[10px] text-stone-500 line-clamp-1 mt-0.5">Hacia la entrada suroeste, en una horqueta baja ideal para quienes caminan con su mascota.</p>
+</div>
+</div>
+<button onclick="switchTab('tab-map'); selectHotspot(6);" class="text-xs font-bold px-2.5 py-1.5 rounded-xl border border-stone-200 hover:bg-stone-50 transition text-stone-700">
+            Buscar
+          </button>
+</div></div>
+</div>
+</section>
+<!-- END SCREEN 2: AVENTURA -->
+<!-- ============================================== -->
+<!-- SCREEN 3: LA POP-UP & ACTIVIDADES DINÁMICAS (#7) -->
+<!-- ============================================== -->
+<section class="screen-view flex-1 flex flex-col p-4 space-y-4" id="screen-popup">
+<!-- Hero Card Pop-Up -->
+<div class="bg-white rounded-3xl overflow-hidden shadow-warm border border-stone-100 flex flex-col">
+<div class="relative h-44 bg-gradient-to-br from-tagers-plum via-stone-800 to-tagers-olive flex items-center justify-center p-6 text-white text-center">
+<div class="absolute inset-0 bg-black/25 mix-blend-multiply"></div>
+<div class="relative z-10 space-y-1">
+<div class="flex items-center justify-center gap-2 mb-1">
+<span class="inline-block px-3 py-0.5 bg-tagers-mustard text-tagers-darkplum font-black text-[10px] tracking-wider uppercase rounded-full">
+    Parada Central #7
+  </span>
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-tagers-olive text-white shadow-xs" id="popup-hero-state-pill">Abierta Ahora</span>
+</div>
+<h2 class="font-serif text-2xl font-bold">Pop-Up TAGERS</h2>
+<p class="text-xs text-white/90 italic font-serif">"Instalación creativa, arte en papel y recuerdos"</p>
+</div>
+</div>
+<div class="p-4 space-y-4">
+<!-- DETAILED OPERATING HOURS BLOCK (Horarios Oficiales & Servicios) -->
+<div class="bg-gradient-to-br from-[#FCF0E6] to-white p-3.5 rounded-2xl border border-stone-200/80 shadow-xs"><div class="flex items-center justify-between pb-2 border-b border-stone-200/60 mb-2"><div class="flex items-center gap-1.5"><i class="fa-regular fa-clock text-tagers-olive text-base shrink-0"></i><div class="flex flex-col"><span class="text-[10px] font-bold text-stone-500 uppercase tracking-wider leading-none">Horarios Oficiales:</span><span class="text-xs font-extrabold text-stone-900 uppercase tracking-wide leading-tight mt-0.5">JUE - DOM: 14:00 – 18:00</span></div></div><span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-tagers-olive/20 text-tagers-olive inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap" id="popup-detail-status-pill"><span class="w-1.5 h-1.5 rounded-full bg-tagers-olive animate-pulse"></span>Abierta ahora</span></div><div class="grid grid-cols-2 gap-2 text-[11px]"><div class="bg-white/80 p-2 rounded-xl border border-stone-100"><span class="text-[9px] font-bold uppercase text-stone-400 block">Días y Horario de Apertura</span><span class="font-bold text-stone-800">Jueves a Domingo</span><span class="block text-[10px] text-tagers-olive font-bold">14:00 — 18:00 hrs</span></div><div class="bg-white/80 p-2 rounded-xl border border-stone-100"><span class="text-[9px] font-bold uppercase text-stone-400 block">Días Cerrado</span><span class="font-bold text-stone-700">Lunes a Miércoles</span><span class="block text-[10px] text-stone-400">Cerrado</span></div></div></div>
+<!-- Location info block -->
+<div class="bg-tagers-cream/60 p-3 rounded-2xl border border-stone-200/60 flex items-center justify-between text-xs">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-xl bg-tagers-terracotta/15 text-tagers-terracotta flex items-center justify-center font-bold text-sm">
+<i class="fa-solid fa-map-pin"></i>
+</div>
+<div>
+<span class="font-bold text-stone-900 block leading-tight">Parque Tlacoquemécatl</span>
+<span class="text-[10px] text-stone-500">Del Valle Centro, Benito Juárez, CDMX Distancia: 0 m.</span>
+</div>
+</div>
+<button class="text-[10px] font-bold px-2 py-1 bg-white hover:bg-stone-50 text-tagers-plum border border-stone-200 rounded-lg transition" id="popup-mode-quick-switch-btn" onclick="togglePopupState()">Cambiar a Pasivo (Cerrar)</button>
+</div>
+<!-- DYNAMIC POP-UP ACTIVITIES SECTION (Active Experience vs Passive Experience) -->
+<div class="pt-1">
+<div class="flex items-center justify-between mb-2.5">
+<div>
+<h4 class="font-serif font-bold text-sm text-stone-900 flex items-center gap-1.5">
+<i class="fa-solid fa-mug-saucer text-tagers-olive" id="activities-header-icon"></i>
+<span id="activities-title">Experiencia Activa en Pop-Up</span>
+</h4>
+<p class="text-[10px] text-stone-500 font-sans" id="activities-subtitle">3 experiencias exclusivas: pirinola de sorpresas, muro de recuerdos y arte en papel.</p>
+</div>
+<span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-tagers-olive/20 text-tagers-olive" id="activities-status-indicator">MODO ACTIVO</span>
+</div>
+<!-- Dynamic container rendered via JavaScript based on Active/Passive State -->
+<div class="space-y-2.5" id="activities-list-container"><div class="p-3.5 rounded-2xl bg-white border border-stone-200/80 shadow-xs flex items-start gap-3 hover:border-tagers-olive/60 transition"><div class="w-10 h-10 rounded-xl flex items-center justify-center text-sm shrink-0 bg-tagers-mustard/20 text-tagers-mustard"><i class="fa-solid fa-dice text-base"></i></div><div class="flex-1 min-w-0"><div class="flex items-center justify-between gap-1"><span class="text-[9px] font-bold uppercase text-tagers-olive tracking-wider">Dinámica Interactiva</span><span class="text-[9px] font-semibold px-2 py-0.5 rounded bg-tagers-cream text-stone-700">14:00 - 18:00</span></div><h5 class="text-xs font-bold text-stone-900 leading-tight mt-0.5">La Pirinola con Sorpresas</h5><p class="text-[10px] text-stone-500 leading-snug mt-1">Gira la pirinola y descubre sorpresas o regalos exclusivos de TAGERS.</p></div></div><div class="p-3.5 rounded-2xl bg-white border border-stone-200/80 shadow-xs flex items-start gap-3 hover:border-tagers-olive/60 transition"><div class="w-10 h-10 rounded-xl flex items-center justify-center text-sm shrink-0 bg-tagers-plum/10 text-tagers-plum"><i class="fa-solid fa-feather-pointed text-base"></i></div><div class="flex-1 min-w-0"><div class="flex items-center justify-between gap-1"><span class="text-[9px] font-bold uppercase text-tagers-plum tracking-wider">Participación Comunitaria</span><span class="text-[9px] font-semibold px-2 py-0.5 rounded bg-tagers-cream text-stone-700">Muro Vivo</span></div><h5 class="text-xs font-bold text-stone-900 leading-tight mt-0.5">Muro de los Recuerdos</h5><p class="text-[10px] text-stone-500 leading-snug mt-1">Deja algo de ti mismo: escribe un pensamiento, un mensaje o un recuerdo que pasará a formar parte de la experiencia.</p></div></div><div class="p-3.5 rounded-2xl bg-white border border-stone-200/80 shadow-xs flex items-start gap-3 hover:border-tagers-olive/60 transition"><div class="w-10 h-10 rounded-xl flex items-center justify-center text-sm shrink-0 bg-tagers-terracotta/15 text-tagers-terracotta"><i class="fa-solid fa-award text-base"></i></div><div class="flex-1 min-w-0"><div class="flex items-center justify-between gap-1"><span class="text-[9px] font-bold uppercase text-tagers-terracotta tracking-wider">Galería &amp; EXPOSICIÓN</span><span class="text-[9px] font-semibold px-2 py-0.5 rounded bg-tagers-cream text-stone-700">Exposición</span></div><h5 class="text-xs font-bold text-stone-900 leading-tight mt-0.5">Platillos Icónicos de TAGERS hechos de Papel</h5><p class="text-[10px] text-stone-500 leading-snug mt-1">Exposición de modelos artesanales con ingeniería de papel que recrean los platillos clásicos e icónicos de TAGERS.</p></div></div></div>
+</div>
+<!-- Action: Check in physically -->
+<button class="w-full bg-tagers-olive hover:bg-tagers-olive/90 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 shadow-sm transition cursor-pointer" id="btn-checkin-popup" onclick="checkInPopupVisit()"><i class="fa-solid fa-map-pin"></i> Registrar visita a Pop-Up (+100 pts)</button>
+</div>
+</div>
+</section>
+<!-- END SCREEN 3: LA POP-UP -->
+<!-- ============================================== -->
+<!-- SCREEN 4: RECOMPENSAS & CUPÓN FINAL 15% OFF    -->
+<!-- ============================================== -->
+<section class="screen-view flex-1 flex flex-col p-4 space-y-4 hidden" id="screen-rewards">
+<!-- Official Welcome Coupon Card -->
+<div class="bg-gradient-to-br from-tagers-plum via-tagers-darkplum to-stone-900 rounded-3xl p-6 text-white shadow-2xl relative overflow-hidden border border-white/10">
+<!-- Background ornamental watermarks -->
+<div class="absolute -right-8 -bottom-8 w-44 h-44 rounded-full bg-tagers-mustard/10 blur-xl"></div>
+<div class="absolute -left-6 -top-6 w-32 h-32 rounded-full bg-tagers-olive/20 blur-xl"></div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<h2 class="font-serif text-3xl font-black text-tagers-mustard tracking-tight">15% DE DESCUENTO</h2>
+<p class="text-xs text-white/90 font-serif italic mt-0.5">Válido para tu consumo en sucursales permanentes TAGERS (no aplicable en la casita Pop-Up del parque)</p>
+<!-- Digital QR Code Canvas -->
+<div class="my-4 p-3 bg-white rounded-2xl shadow-xl border-4 border-tagers-mustard/80 flex flex-col items-center">
+<div class="w-40 h-40 bg-stone-900 rounded-lg p-2 flex flex-col items-center justify-center relative group" id="coupon-qr-box">
+<!-- Procedural Clean QR Mock -->
+<svg class="w-36 h-36 fill-white" viewBox="0 0 100 100">
+<path d="M5,5 h30 v30 h-30 z M10,10 v20 h20 v-20 z M15,15 h10 v10 h-10 z"></path>
+<path d="M65,5 h30 v30 h-30 z M70,10 v20 h20 v-20 z M75,15 h10 v10 h-10 z"></path>
+<path d="M5,65 h30 v30 h-30 z M10,70 v20 h20 v-20 z M15,75 h10 v10 h-10 z"></path>
+<!-- Data dots -->
+<circle cx="45" cy="15" r="3"></circle> <circle cx="55" cy="15" r="3"></circle>
+<circle cx="45" cy="25" r="3"></circle> <circle cx="55" cy="35" r="3"></circle>
+<circle cx="20" cy="45" r="3"></circle> <circle cx="25" cy="55" r="3"></circle>
+<circle cx="45" cy="45" r="4"></circle> <circle cx="55" cy="55" r="4"></circle> <circle cx="45" cy="65" r="3"></circle>
+<circle cx="70" cy="50" r="3"></circle> <circle cx="85" cy="50" r="3"></circle>
+<circle cx="65" cy="70" r="4"></circle> <circle cx="75" cy="85" r="3"></circle> <circle cx="85" cy="75" r="4"></circle>
+<circle cx="50" cy="85" r="3"></circle> <circle cx="50" cy="75" r="3"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-8 h-8 rounded-full bg-tagers-plum flex items-center justify-center text-tagers-mustard border-2 border-white shadow">
+<i class="fa-solid fa-feather text-xs"></i>
+</div>
+</div>
+</div>
+</div>
+<!-- Lock / Unlock Status Notice -->
+<div class="bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-xl text-[11px] text-white/90 border border-white/10 w-full mb-3 flex items-center justify-center gap-2" id="coupon-requirement-notice">
+<i class="fa-solid fa-lock text-stone-400" id="coupon-lock-icon"></i>
+<span id="coupon-status-text">Encuentra 6 pajaritos más para desbloquear</span>
+</div>
+<button class="w-full bg-tagers-mustard hover:bg-yellow-400 text-tagers-darkplum font-black py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg transition" onclick="saveToRewardsWallet()">
+<i class="fa-solid fa-wallet"></i> Guardar en TAGERS Rewards
+            </button>
+</div>
+</div>
+<!-- Loyalty Rewards Tiers Section -->
+<div class="bg-white rounded-3xl p-5 shadow-warm border border-stone-100">
+<h3 class="font-serif text-sm font-bold text-stone-900 mb-3 flex items-center gap-1.5">
+<i class="fa-solid fa-gift text-tagers-terracotta"></i> Catálogo de Beneficios Locales
+          </h3>
+<div class="space-y-2.5"><div class="flex items-center justify-between p-3 rounded-2xl bg-tagers-cream/40 border border-stone-200/50"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-xl bg-tagers-mustard/20 text-tagers-mustard flex items-center justify-center font-bold text-sm"><i class="fa-solid fa-gift"></i></div><div><h4 class="text-xs font-bold text-stone-800">Pieza de pan de regalo</h4><p class="text-[10px] text-stone-500">Al registrarse en TAGERS</p></div></div><span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-tagers-olive/20 text-tagers-olive">Bienvenida</span></div><div class="flex items-center justify-between p-3 rounded-2xl bg-tagers-cream/40 border border-stone-200/50"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-xl bg-tagers-mustard/20 text-tagers-mustard flex items-center justify-center font-bold text-sm"><i class="fa-solid fa-coins text-tagers-mustard"></i></div><div><h4 class="text-xs font-bold text-stone-800">30 puntos en TAGERS Rewards</h4><p class="text-[10px] text-stone-500">Por cada pajarito subido / registrado</p></div></div><span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-tagers-plum/10 text-tagers-plum">+30 pts</span></div><div class="flex items-center justify-between p-3 rounded-2xl bg-tagers-cream/40 border border-stone-200/50"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-xl bg-tagers-mustard/20 text-tagers-mustard flex items-center justify-center font-bold text-sm"><i class="fa-solid fa-coins text-tagers-mustard"></i></div><div><h4 class="text-xs font-bold text-stone-800">100 puntos en TAGERS Rewards</h4><p class="text-[10px] text-stone-500">Al subir / visitar la Pop-Up</p></div></div><span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-tagers-terracotta/15 text-tagers-terracotta">+100 pts</span></div><div class="flex items-center justify-between p-3 rounded-2xl bg-tagers-cream/40 border border-stone-200/50"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-xl bg-tagers-olive/20 text-tagers-olive flex items-center justify-center font-bold text-sm"><i class="fa-solid fa-award"></i></div><div><h4 class="text-xs font-bold text-stone-800">15% de descuento en sucursal</h4><p class="text-[10px] text-stone-500">Al completar todos los puntos de la gincana</p></div></div><span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-tagers-olive/20 text-tagers-olive">Recompensa</span></div></div>
+</div>
+</section>
+<!-- END SCREEN 4: RECOMPENSAS -->
+</main>
+<!-- END: MainContent Area -->
+<!-- BEGIN: BottomNavigationBar (Fixed) -->
+<nav class="bg-white border-t border-stone-200 px-3 py-2 flex items-center justify-around shrink-0 relative z-30 shadow-lg">
+<button class="nav-button flex-1 flex flex-col items-center gap-1 hover:text-tagers-plum transition text-stone-400" id="nav-tab-map" onclick="switchTab('tab-map')">
+<i class="fa-solid fa-map-location-dot text-base"></i>
+<span class="text-[10px]">Mapa</span>
+</button>
+<button class="nav-button flex-1 flex flex-col items-center gap-1 hover:text-tagers-plum transition text-stone-400" id="nav-tab-adventure" onclick="switchTab('tab-adventure')">
+<i class="fa-solid fa-feather-pointed text-base"></i>
+<span class="text-[10px]">Mi Aventura</span>
+</button>
+<button class="nav-button flex-1 flex flex-col items-center gap-1 hover:text-tagers-plum transition text-tagers-plum font-bold" id="nav-tab-popup" onclick="switchTab('tab-popup')">
+<i class="fa-solid fa-mug-saucer text-base"></i>
+<span class="text-[10px]">La Pop-Up</span>
+</button>
+<button class="nav-button flex-1 flex flex-col items-center gap-1 hover:text-tagers-plum transition relative text-stone-400" id="nav-tab-rewards" onclick="switchTab('tab-rewards')">
+<span class="absolute top-0 right-5 w-2 h-2 rounded-full bg-tagers-terracotta hidden" id="nav-rewards-badge"></span>
+<i class="fa-solid fa-tags text-base"></i>
+<span class="text-[10px]">Recompensas</span>
+</button>
+</nav>
+<!-- END: BottomNavigationBar -->
+<!-- BEGIN: Welcome / Onboarding Overlay Modal -->
+<div class="absolute inset-0 bg-stone-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-5 transition-opacity duration-300 opacity-0 pointer-events-none hidden" id="modal-onboarding">
+<div class="bg-tagers-cream rounded-[36px] p-6 max-w-sm w-full text-center shadow-2xl border border-white/60 relative overflow-hidden">
+<!-- Animated geometric bird illustration cue -->
+<div class="w-20 h-20 mx-auto rounded-3xl bg-tagers-olive/20 text-tagers-plum flex items-center justify-center shadow-inner mb-4">
+<svg class="w-12 h-12 fill-tagers-plum animate-flutter" viewBox="0 0 24 24">
+<path d="M21.5,12.5 C20.8,11.3 19.3,10.6 18,10.9 C17.3,9.4 15.8,8.4 14.1,8.4 C13.7,8.4 13.3,8.5 13,8.6 C12.6,6.3 10.5,4.5 8,4.5 C5.2,4.5 3,6.7 3,9.5 C3,9.9 3.1,10.3 3.2,10.6 C2,11.4 1.2,12.8 1.2,14.4 C1.2,16.9 3.2,18.9 5.7,18.9 L18.5,18.9 C20.4,18.9 22,17.3 22,15.4 C22,14.3 21.8,13.3 21.5,12.5 Z M8.5,8.8 C8.8,8.8 9.1,9.1 9.1,9.4 C9.1,9.7 8.8,10 8.5,10 C8.2,10 7.9,9.7 7.9,9.4 C7.9,9.1 8.2,8.8 8.5,8.8 Z"></path>
+</svg>
+</div>
+<span class="px-3 py-1 rounded-full bg-tagers-plum/10 text-tagers-plum text-[10px] font-bold uppercase tracking-wider">
+          Gincana Botánica Quincenal
+        </span>
+<h2 class="font-serif text-2xl font-bold text-stone-900 mt-2 mb-1">
+          Pequeños encuentros, grandes recuerdos.
+        </h2>
+<p class="text-xs text-stone-600 leading-relaxed mb-4">
+          Nuestros 6 pajaritos se han escapado por los senderos del parque. ¿Nos ayudas a encontrarlos a través de sus pistas y códigos QR?
+        </p>
+<!-- District countdown pill -->
+<div class="bg-white/80 rounded-2xl p-3 border border-stone-200/60 mb-5 flex items-center justify-around text-xs">
+<div class="text-left">
+<span class="text-[10px] text-stone-400 block uppercase font-bold">Estancia actual</span>
+<span class="font-bold text-stone-800">Roma — Condesa</span>
+</div>
+<div class="h-6 w-px bg-stone-200"></div>
+<div class="text-right">
+<span class="text-[10px] text-stone-400 block uppercase font-bold">Tiempo restante</span>
+<span class="font-bold text-tagers-terracotta">5 días · 14 hrs</span>
+</div>
+</div>
+<!-- Onboarding CTA Buttons -->
+<div class="space-y-2">
+<button class="w-full bg-tagers-plum hover:bg-tagers-darkplum text-white font-bold py-3 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-2" onclick="dismissOnboarding()">
+<i class="fa-solid fa-map"></i> Comenzar Aventura / Explorar mapa
+          </button>
+<button class="w-full bg-white hover:bg-stone-50 text-stone-700 font-bold py-2.5 rounded-xl text-xs border border-stone-200 transition" onclick="connectRewardsAccount(); dismissOnboarding();">
+<i class="fa-solid fa-gift text-tagers-mustard"></i> Vincular con TAGERS Rewards
+          </button>
+</div>
+</div>
+</div>
+<!-- END: Welcome / Onboarding Overlay Modal -->
+<!-- BEGIN: Camera & Photo Capture Simulation Modal -->
+<div class="absolute inset-0 bg-stone-950/90 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden" id="modal-camera">
+<div class="bg-white rounded-3xl p-5 max-w-sm w-full shadow-2xl relative">
+<button class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 text-stone-500 flex items-center justify-center hover:bg-stone-200" onclick="closeCameraModal()">
+<i class="fa-solid fa-xmark"></i>
+</button>
+<div class="text-center mb-4">
+<span class="px-2.5 py-0.5 rounded-full bg-tagers-olive/15 text-tagers-olive text-[10px] font-bold uppercase">Lo encontrÉ</span>
+<h3 class="font-serif text-lg font-bold text-stone-900 mt-1" id="camera-modal-title">Fotografiar a Luppi</h3>
+<p class="text-[11px] text-stone-500">Toma una foto al pajarito y súbela.</p>
+</div>
+<!-- Camera Viewfinder Preview Box -->
+<div class="relative w-full aspect-square bg-stone-900 rounded-2xl overflow-hidden border-2 border-stone-200 flex flex-col items-center justify-center mb-4 group cursor-pointer" onclick="triggerPhotoSimulation()">
+<div class="text-center text-stone-400 p-4" id="camera-preview-empty">
+<i class="fa-solid fa-camera-retro text-4xl mb-2 text-stone-500"></i>
+<p class="text-xs font-semibold">Toca aquí para simular captura instantánea</p>
+<p class="text-[10px] text-stone-500 mt-1">O selecciona un archivo fotográfico</p>
+</div>
+<img alt="Captura de validación" class="w-full h-full object-cover hidden" id="camera-captured-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgcng9IjgiIGZpbGw9IiNlOGVhZWQiLz48cGF0aCBkPSJNMTcwIDEzMCBsMzAgNDAgbDIwLTE1IGw0MCA1NSBIMTQweiIgZmlsbD0iI2JkYzFjNiIvPjxjaXJjbGUgY3g9IjI1MCIgY3k9IjEyMCIgcj0iMTgiIGZpbGw9IiNiZGMxYzYiLz48L3N2Zz4=">
+<!-- Viewfinder frame overlays -->
+<div class="absolute inset-4 border border-dashed border-white/40 rounded-xl pointer-events-none flex items-center justify-center">
+<div class="text-white/40 text-[10px] font-mono tracking-widest">[ VISOR TAGERS ]</div>
+</div>
+</div>
+<!-- Hidden file input for custom photo upload -->
+<input accept="image/*" class="hidden" id="camera-file-input" onchange="handleRealImageUpload(event)" type="file">
+<div class="space-y-2">
+<div class="grid grid-cols-2 gap-2">
+<button class="bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition" onclick="triggerPhotoSimulation()">
+<i class="fa-solid fa-bolt text-tagers-mustard"></i> Simular Foto
+            </button>
+<button class="bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition" onclick="document.getElementById('camera-file-input').click()">
+<i class="fa-solid fa-folder-open text-tagers-olive"></i> Subir Foto
+            </button>
+</div>
+<button class="w-full bg-stone-300 text-stone-500 font-bold py-3 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-2 cursor-not-allowed" disabled="" id="btn-confirm-capture" onclick="confirmDiscovery()"><i class="fa-solid fa-check-circle"></i> Registrar Descubrimiento (+30 pts)</button>
+</div>
+</div>
+</div>
+<!-- END: Camera & Photo Capture Simulation Modal -->
+<!-- BEGIN: Discovery Success Overlay with Botanical Confetti -->
+<div class="absolute inset-0 bg-stone-900/80 backdrop-blur-md z-50 flex items-center justify-center p-5 transition-all hidden" id="modal-success">
+<div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center shadow-2xl border border-tagers-mustard animate-pop relative">
+<div class="w-16 h-16 rounded-full bg-tagers-olive/20 text-tagers-olive text-2xl mx-auto flex items-center justify-center mb-3">
+<i class="fa-solid fa-check"></i>
+</div>
+<span class="text-[10px] font-bold tracking-widest text-tagers-olive uppercase">¡Encuentro Registrado!</span>
+<h3 class="font-serif text-xl font-bold text-stone-900 mt-1" id="success-bird-name">Bipli</h3>
+<p class="text-xs text-stone-500 mt-1 mb-3">Has sumado <strong class="text-tagers-plum font-bold">+30 Puntos Rewards</strong> a tu cuenta de viajero botánico.</p>
+<div class="p-3 bg-tagers-cream rounded-2xl border border-stone-200 text-xs mb-4">
+<span class="text-stone-500 block text-[10px]">Progreso total:</span>
+<span class="font-bold text-tagers-plum" id="success-progress-summary">1 de 6 pajaritos encontrados</span>
+</div>
+<button class="w-full bg-tagers-plum hover:bg-tagers-darkplum text-white font-bold py-2.5 rounded-xl text-xs transition" onclick="closeSuccessModal()">
+          Continuar Exploración
+        </button>
+</div>
+</div>
+<!-- END: Discovery Success Overlay -->
+<!-- BEGIN: Administrative & BI Modal Panel -->
+<div class="absolute inset-0 bg-stone-950/90 backdrop-blur-md z-50 flex flex-col p-4 hidden" id="modal-admin-bi">
+<div class="bg-white rounded-3xl max-w-sm w-full mx-auto my-auto max-h-[92%] flex flex-col shadow-2xl overflow-hidden border border-stone-200">
+<!-- Header -->
+<div class="px-5 py-3.5 bg-stone-900 text-white flex items-center justify-between">
+<div class="flex items-center gap-2">
+<i class="fa-solid fa-chart-line text-tagers-mustard"></i>
+<h3 class="font-serif text-sm font-bold">TAGERS BI &amp; Panel Operativo</h3>
+</div>
+<button class="text-stone-400 hover:text-white" onclick="toggleAdminModal(false)">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+<!-- BI Content Scroll -->
+<div class="p-4 overflow-y-auto no-scrollbar space-y-4 text-xs">
+<!-- District Manager -->
+<div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
+<label class="block text-[10px] font-bold text-stone-500 uppercase mb-1">Zona Activa CDMX (Quincenal)</label>
+<select class="w-full text-xs font-semibold rounded-xl border-stone-300 py-1.5 focus:ring-tagers-plum focus:border-tagers-plum" id="bi-district-select" onchange="changeDistrict(this.value)">
+<option value="Roma — Condesa">Roma — Condesa (Actual)</option>
+<option value="Polanco — Lincoln">Polanco — Parque Lincoln</option>
+<option value="Narvarte — Álamos">Narvarte — Parque de las Américas</option>
+<option value="Coyoacán — Hidalgo">Coyoacán — Jardín Centenario</option>
+</select>
+</div>
+<!-- Master Pop-Up Status Control -->
+<div class="flex items-center justify-between p-3 rounded-2xl bg-tagers-cream/60 border border-stone-200">
+<div>
+<div class="font-bold text-stone-800">Estado Maestro Pop-Up</div>
+<div class="text-[10px] text-stone-500">Conmuta visuales activo/pasivo y actividades</div>
+</div>
+<button class="px-3 py-1.5 rounded-xl font-bold text-white bg-tagers-olive text-xs" id="bi-popup-btn" onclick="togglePopupState()">Abierta (Activo)</button>
+</div>
+<!-- Key Metrics Tiles -->
+<div>
+<span class="block text-[10px] font-bold text-stone-400 uppercase mb-2">Métricas de Estudio de Mercado</span>
+<div class="grid grid-cols-2 gap-2">
+<div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 text-center">
+<span class="text-[10px] text-stone-500 block">Escaneos QR Totales</span>
+<span class="text-base font-bold text-tagers-plum" id="metric-qr-scans">1,428</span>
+</div>
+<div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 text-center">
+<span class="text-[10px] text-stone-500 block">Exploradores Únicos</span>
+<span class="text-base font-bold text-tagers-plum" id="metric-unique-users">342</span>
+</div>
+<div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 text-center">
+<span class="text-[10px] text-stone-500 block">Tasa de Finalización</span>
+<span class="text-base font-bold text-tagers-olive" id="metric-completion-rate">38.4%</span>
+</div>
+<div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 text-center">
+<span class="text-[10px] text-stone-500 block">Visitas a Pop-Up</span>
+<span class="text-base font-bold text-tagers-terracotta" id="metric-popup-visits">189</span>
+</div>
+</div>
+</div>
+<!-- Foot-traffic / Entry Point Ranking Bar Chart Simulation -->
+<div class="p-3 rounded-2xl bg-stone-50 border border-stone-200">
+<span class="block text-[10px] font-bold text-stone-600 mb-2">Primer QR Escaneado (Puntos de Entrada al Parque)</span>
+<div class="space-y-1.5 text-[11px]">
+<div>
+<div class="flex justify-between text-[10px] font-semibold text-stone-600 mb-0.5">
+<span>Bipli #1 (Sur / Alfonso Reyes)</span>
+<span>34%</span>
+</div>
+<div class="h-2 bg-stone-200 rounded-full overflow-hidden">
+<div class="h-full bg-tagers-plum rounded-full" style="width: 34%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] font-semibold text-stone-600 mb-0.5">
+<span>Piku #4 (Norte / Sonora)</span>
+<span>26%</span>
+</div>
+<div class="h-2 bg-stone-200 rounded-full overflow-hidden">
+<div class="h-full bg-tagers-mustard rounded-full" style="width: 26%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] font-semibold text-stone-600 mb-0.5">
+<span>Uppi #2 (Oriente / Ámsterdam)</span>
+<span>21%</span>
+</div>
+<div class="h-2 bg-stone-200 rounded-full overflow-hidden">
+<div class="h-full bg-tagers-olive rounded-full" style="width: 21%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Multi-zone Feasibility Index -->
+<div class="p-3 rounded-2xl bg-stone-50 border border-stone-200">
+<span class="block text-[10px] font-bold text-stone-600 mb-1.5">Índice de Viabilidad para Sucursal Permanente</span>
+<div class="flex items-center justify-between text-[11px] py-1 border-b border-stone-200">
+<span class="font-bold">Roma — Condesa</span>
+<span class="font-mono text-tagers-olive font-bold">94.2 / 100 ⭐</span>
+</div>
+<div class="flex items-center justify-between text-[11px] py-1 border-b border-stone-200">
+<span>Polanco</span>
+<span class="font-mono text-stone-600">88.7 / 100</span>
+</div>
+<div class="flex items-center justify-between text-[11px] py-1">
+<span>Coyoacán</span>
+<span class="font-mono text-stone-600">81.0 / 100</span>
+</div>
+</div>
+<!-- Reset / Demo Actions -->
+<div class="pt-2">
+<button class="w-full bg-stone-200 hover:bg-stone-300 text-stone-700 py-2 rounded-xl font-bold text-xs transition" onclick="resetDemoData()">
+              Reiniciar Datos de Prueba
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- END: Administrative & BI Modal Panel -->
+</div>
+<!-- END: Main App Container Frame -->
+<!-- BEGIN: Floating Demo Controller Toolbar (Bottom Floating Bar for Quick Demonstration) -->
+<aside class="mt-4 md:mt-3 max-w-[430px] w-full px-3 py-2 bg-stone-800/90 backdrop-blur-md rounded-2xl border border-stone-700 shadow-xl flex items-center justify-between text-white text-xs select-none" data-purpose="demo-controller">
+<div class="flex items-center gap-1.5 font-bold text-[11px] text-tagers-mustard">
+<i class="fa-solid fa-sliders"></i> Simulador:
+    </div>
+<!-- Quick QR Scan Trigger -->
+<div class="flex items-center gap-1">
+<span class="text-[10px] text-stone-400">QR:</span>
+<select class="bg-stone-900 text-white text-[11px] font-semibold py-1 px-2 rounded-lg border-stone-700 focus:ring-0" id="quick-qr-select" onchange="simulateQrCode(Number(this.value)); this.value='';">
+<option value="">Escanear #</option>
+<option value="1">#1 Bipli</option>
+<option value="2">#2 Uppi</option>
+<option value="3">#3 Fluff</option>
+<option value="4">#4 Piku</option>
+<option value="5">#5 Noki</option>
+<option value="6">#6 Luppi</option>
+<option value="7">#7 Pop-Up</option>
+</select>
+</div>
+<!-- Complete all button -->
+<button class="bg-tagers-mustard hover:bg-yellow-400 text-tagers-darkplum font-bold px-2.5 py-1 rounded-lg text-[10px] transition" onclick="cheatCompleteAll()" title="Autocompletar los 6 para probar el Cupón 15%">
+      ⚡ Completar 6/6
+    </button>
+</aside>
+<!-- END: Floating Demo Controller Toolbar -->
+<!-- BEGIN: Interactive JavaScript Logic -->
+<script data-purpose="app-logic">
+    // --- Data Model & State ---
+    const BIRDS_DATA = [
+      {
+        id: 1,
+        name: "Bipli",
+        colorDesc: "Ciruela oscuro con pecho miel",
+        clue: "Entre los frondosos laureles del sur, reposo contemplando a quienes pasean por el sendero arbolado.",
+        distance: "30 m",
+        discovered: false,
+        photoUrl: null
+      },
+      {
+        id: 2,
+        name: "Uppi",
+        colorDesc: "Blanco nieve con detalle canario",
+        clue: "Cerca de las bancas orientales que reciben el sol del amanecer, escucho las risas del quiosco.",
+        distance: "95 m",
+        discovered: false,
+        photoUrl: null
+      },
+      {
+        id: 3,
+        name: "Fluff",
+        colorDesc: "Amarillo mostaza con antifaz carbón",
+        clue: "En las ramas más altas del cuadrante noreste, vigilo las flores de jacaranda cuando empieza la primavera.",
+        distance: "140 m",
+        discovered: false,
+        photoUrl: null
+      },
+      {
+        id: 4,
+        name: "Piku",
+        colorDesc: "Naranja cobrizo artesanal",
+        clue: "Al costado norte, donde la brisa mueve las copas de los fresnos y se siente el olor a café tostado.",
+        distance: "180 m",
+        discovered: false,
+        photoUrl: null
+      },
+      {
+        id: 5,
+        name: "Noki",
+        colorDesc: "Café berenjena y pico avellana",
+        clue: "En el sendero poniente de adoquines, escondido entre el follaje espeso que bordea la avenida.",
+        distance: "80 m",
+        discovered: false,
+        photoUrl: null
+      },
+      {
+        id: 6,
+        name: "Luppi",
+        colorDesc: "Amarillo redondo con cola canela",
+        clue: "Hacia la entrada suroeste, en una horqueta baja ideal para quienes caminan con su mascota.",
+        distance: "65 m",
+        discovered: false,
+        photoUrl: null
+      }
+    ];
+
+    // High detail zoom coordinates map for each station at 3.0x ultra detail scale
+    // Offsets calibrated to focus directly into each individual garden zone
+    const MAP_STATION_COORDS = {
+      1: { scale: 3.0, x: -68, y: -110 }, // Bipli (Lower right green island)
+      2: { scale: 3.0, x: -108, y: -20 }, // Uppi (Mid-right vertical green island)
+      3: { scale: 3.0, x: -62, y: 88 },   // Fluff (Upper-right green island)
+      4: { scale: 3.0, x: 68, y: 98 },    // Piku (Upper-left green island)
+      5: { scale: 3.0, x: 108, y: -20 },  // Noki (Mid-left green island)
+      6: { scale: 3.0, x: 62, y: -110 },  // Luppi (Lower-left green island)
+      7: { scale: 3.0, x: 0,   y: -10 }   // Pop-Up Central #7
+    };
+
+    // Activities catalogue split clearly into ACTIVE experience (Open) vs PASSIVE experience (Closed)
+    const POPUP_ACTIVITIES = {
+      active: [
+        {
+          id: 'act-1',
+          title: 'Búsqueda y Canje en Vivo de Pajaritos',
+          category: 'Gincana Botánica',
+          icon: 'fa-solid fa-feather-pointed',
+          iconColor: 'text-tagers-plum bg-tagers-plum/10',
+          desc: 'Presenta tus hallazgos en barra para validar sellos físicos y reclamar recompensas al instante.',
+          badge: 'En barra física'
+        },
+        {
+          id: 'act-2',
+          title: 'Taller Sensorial & Degustación de Café',
+          category: 'Cafetería de Especialidad',
+          icon: 'fa-solid fa-mug-hot',
+          iconColor: 'text-tagers-mustard bg-tagers-mustard/20',
+          desc: 'Sesión guiada por baristas TAGERS para descubrir notas cítricas y maceraciones botánicas de 18 hrs.',
+          badge: '11:00 & 16:30 hrs'
+        },
+        {
+          id: 'act-3',
+          title: 'Estación de Sellado & Foto Polaroid Botánica',
+          category: 'Recuerdo Tangible',
+          icon: 'fa-solid fa-camera-retro',
+          iconColor: 'text-tagers-terracotta bg-tagers-terracotta/15',
+          desc: 'Imprime tu Polaroid personalizada con marco floral de la edición Roma-Condesa en el kiosco.',
+          badge: 'Instantánea'
+        },
+        {
+          id: 'act-4',
+          title: 'Barra de Bebidas & Panadería Botánica',
+          category: 'Consumo & Experiencia',
+          icon: 'fa-solid fa-cookie-bite',
+          iconColor: 'text-tagers-olive bg-tagers-olive/20',
+          desc: 'Disfruta el Cold Brew de Guayaba y roles de romero con miel recién horneados en el parque.',
+          badge: 'Servicio Abierto'
+        }
+      ],
+      passive: [
+        {
+          id: 'pass-1',
+          title: 'Recorrido Contemplativo & Avistamiento Silencioso',
+          category: 'Modo Contemplativo',
+          icon: 'fa-solid fa-binoculars',
+          iconColor: 'text-stone-700 bg-stone-200',
+          desc: 'Ruta guiada por GPS para avistar las 6 especies y la fauna nativa con el parque en calma.',
+          badge: 'Libre acceso'
+        },
+        {
+          id: 'pass-2',
+          title: 'Escaneo Autónomo de Placas Botánicas',
+          category: 'Audio-guía del Parque',
+          icon: 'fa-solid fa-headphones',
+          iconColor: 'text-tagers-olive bg-tagers-olive/15',
+          desc: 'Descifra anécdotas históricas de Parque México y la flora plantada desde los años 20.',
+          badge: 'Audio digital'
+        },
+        {
+          id: 'pass-3',
+          title: 'Acumulación de Pistas en Diario Botánico',
+          category: 'Reserva para Mañana',
+          icon: 'fa-solid fa-book-bookmark',
+          iconColor: 'text-tagers-mustard bg-tagers-mustard/20',
+          desc: 'Guarda tus pistas y fotografías en la PWA; se canjearán automáticamente al abrir la Pop-Up mañana a las 8:00 AM.',
+          badge: 'Canje diferido'
+        },
+        {
+          id: 'pass-4',
+          title: 'Registro Digital de Recuerdos y Notas de Campo',
+          category: 'Bitácora Personal',
+          icon: 'fa-solid fa-pen-nib',
+          iconColor: 'text-tagers-plum bg-tagers-plum/10',
+          desc: 'Anota reflexiones, boceta especies y suma puntos botánicos a tu pasaporte sin necesidad de barra abierta.',
+          badge: 'Sin conexión'
+        }
+      ]
+    };
+
+    let appState = {
+      isPopupOpen: true, // Default to Active (Image 23 / Recurso 1)
+      userIsRewardsMember: false,
+      userPoints: 0,
+      selectedHotspotId: null,
+      tempCapturedPhoto: null,
+      district: "Roma — Condesa",
+      popupCheckedIn: false,
+      isMapZoomed: false,
+      metrics: {
+        qrScans: 1428,
+        uniqueUsers: 342,
+        popupVisits: 189
+      }
+    };
+
+    // --- DOM Initialization ---
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBirdList();
+      renderMiniBirdStatus();
+      updateMapDisplay();
+      updateProgressCounters();
+      renderActivities();
+    });
+
+    // --- Tab Switching Logic ---
+    function switchTab(tabId) {
+      // Hide all screens
+      document.querySelectorAll('.screen-view').forEach(s => s.classList.add('hidden'));
+      document.querySelectorAll('.nav-button').forEach(btn => {
+        btn.classList.remove('text-tagers-plum', 'font-bold');
+        btn.classList.add('text-stone-400');
+      });
+
+      // Target mapping
+      let screenTarget = 'screen-map';
+      let navTarget = 'nav-tab-map';
+
+      if (tabId === 'tab-adventure') {
+        screenTarget = 'screen-adventure';
+        navTarget = 'nav-tab-adventure';
+      } else if (tabId === 'tab-popup') {
+        screenTarget = 'screen-popup';
+        navTarget = 'nav-tab-popup';
+      } else if (tabId === 'tab-rewards') {
+        screenTarget = 'screen-rewards';
+        navTarget = 'nav-tab-rewards';
+      }
+
+      document.getElementById(screenTarget).classList.remove('hidden');
+      const activeNav = document.getElementById(navTarget);
+      activeNav.classList.remove('text-stone-400');
+      activeNav.classList.add('text-tagers-plum', 'font-bold');
+
+      // Close hotspot sheet when leaving
+      closeHotspotSheet();
+    }
+
+    // --- Map Pop-Up State Toggle (Switch between Image 22 and Image 23) ---
+    function togglePopupState() {
+      appState.isPopupOpen = !appState.isPopupOpen;
+      updateMapDisplay();
+      renderActivities();
+    }
+
+    function updateMapDisplay() {
+      const imgActive = document.getElementById('map-img-active');   // IMAGE_23 (Recurso 1@4x)
+      const imgPassive = document.getElementById('map-img-passive'); // IMAGE_22 (Recurso 2@4x)
+      const badge = document.getElementById('popup-status-badge');
+      const bannerText = document.getElementById('popup-status-banner-text');
+      const switchIcon = document.getElementById('popup-switch-icon');
+      const switchLabel = document.getElementById('popup-switch-label');
+      const biPopupBtn = document.getElementById('bi-popup-btn');
+      const popupDetailStatus = document.getElementById('popup-detail-status-pill');
+      const popupHeroStatePill = document.getElementById('popup-hero-state-pill');
+      const hoursSummary = document.getElementById('popup-live-hours-summary');
+      const quickSwitchBtn = document.getElementById('popup-mode-quick-switch-btn');
+
+      if (appState.isPopupOpen) {
+        // Pop-Up Open: Show Recurso 1 (IMAGE_23)
+        imgActive.classList.remove('opacity-0');
+        imgActive.classList.add('opacity-100');
+        imgPassive.classList.remove('opacity-100');
+        imgPassive.classList.add('opacity-0');
+
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-tagers-olive/20 text-tagers-olive flex items-center gap-1 shrink-0";
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-tagers-olive animate-ping"></span> Abierta ahora';
+        bannerText.innerHTML = '✨ ¡Pop-Up abierta (14:00 - 18:00)!&nbsp;';
+        switchIcon.className = "fa-solid fa-toggle-on text-tagers-olive";
+        switchLabel.textContent = "Modo Activo";
+        if (hoursSummary) hoursSummary.textContent = "Jue - Dom: 14:00 - 18:00";
+        
+        if (popupHeroStatePill) {
+          popupHeroStatePill.textContent = "Abierta Ahora";
+          popupHeroStatePill.className = "px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-tagers-olive text-white shadow-xs";
+        }
+        if (biPopupBtn) {
+          biPopupBtn.className = "px-3 py-1.5 rounded-xl font-bold text-white bg-tagers-olive text-xs";
+          biPopupBtn.textContent = "Abierta (Activo)";
+        }
+        if (popupDetailStatus) {
+          popupDetailStatus.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-tagers-olive animate-pulse"></span>Abierta ahora';
+          popupDetailStatus.className = "px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-tagers-olive/20 text-tagers-olive inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap";
+        }
+        if (quickSwitchBtn) {
+          quickSwitchBtn.textContent = "Cambiar a Pasivo (Cerrar)";
+        }
+      } else {
+        // Pop-Up Closed: Show Recurso 2 (IMAGE_22)
+        imgActive.classList.remove('opacity-100');
+        imgActive.classList.add('opacity-0');
+        imgPassive.classList.remove('opacity-0');
+        imgPassive.classList.add('opacity-100');
+
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-stone-200 text-stone-600 flex items-center gap-1 shrink-0";
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-stone-400"></span> Cerrada';
+        bannerText.innerHTML = '🌙 Pop-Up en reposo. Modo pasivo activo en Parque Tlacoquemécatl';
+        switchIcon.className = "fa-solid fa-toggle-off text-stone-400";
+        switchLabel.textContent = "Modo Pasivo";
+        if (hoursSummary) hoursSummary.textContent = "Abre Jueves 14:00 hrs";
+
+        if (popupHeroStatePill) {
+          popupHeroStatePill.textContent = "Modo Pasivo (Cerrada)";
+          popupHeroStatePill.className = "px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-stone-700 text-white/90";
+        }
+        if (biPopupBtn) {
+          biPopupBtn.className = "px-3 py-1.5 rounded-xl font-bold text-white bg-stone-400 text-xs";
+          biPopupBtn.textContent = "Cerrada (Pasivo)";
+        }
+        if (popupDetailStatus) {
+          popupDetailStatus.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-stone-400"></span>Cerrada temporalmente';
+          popupDetailStatus.className = "px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-stone-200 text-stone-600 inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap";
+        }
+        if (quickSwitchBtn) {
+          quickSwitchBtn.textContent = "Cambiar a Activo (Abrir)";
+        }
+      }
+    }
+
+    // --- Dynamic Activities Renderer for Pop-Up Screen ---
+    function renderActivities() {
+      const container = document.getElementById('activities-list-container');
+      const title = document.getElementById('activities-title');
+      const subtitle = document.getElementById('activities-subtitle');
+      const indicator = document.getElementById('activities-status-indicator');
+      const icon = document.getElementById('activities-header-icon');
+
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (appState.isPopupOpen) {
+        // Render Active Experience
+        if (title) title.textContent = "Experiencia Activa en Pop-Up";
+        if (subtitle) subtitle.textContent = "3 experiencias exclusivas: pirinola de sorpresas, muro de recuerdos y arte en papel.";
+        if (indicator) {
+          indicator.textContent = "MODO ACTIVO";
+          indicator.className = "text-[9px] font-bold px-2 py-0.5 rounded-full bg-tagers-olive/20 text-tagers-olive";
+        }
+        if (icon) icon.className = "fa-solid fa-mug-saucer text-tagers-olive";
+
+        const activeItems = [
+          {
+            title: "La Pirinola con Sorpresas",
+            category: "Dinámica Interactiva",
+            badge: "14:00 - 18:00",
+            icon: "fa-solid fa-dice",
+            iconColor: "bg-tagers-mustard/20 text-tagers-mustard",
+            desc: "Gira la pirinola y descubre sorpresas o regalos exclusivos de TAGERS."
+          },
+          {
+            title: "Muro de los Recuerdos",
+            category: "Participación Comunitaria",
+            badge: "Muro Vivo",
+            icon: "fa-solid fa-feather-pointed",
+            iconColor: "bg-tagers-plum/10 text-tagers-plum",
+            desc: "Deja algo de ti mismo: escribe un pensamiento, un mensaje o un recuerdo que pasará a formar parte de la experiencia."
+          },
+          {
+            title: "Platillos Icónicos de TAGERS hechos de Papel",
+            category: "Galería & EXPOSICIÓN",
+            badge: "Exposición",
+            icon: "fa-solid fa-award",
+            iconColor: "bg-tagers-terracotta/15 text-tagers-terracotta",
+            desc: "Exposición de modelos artesanales con ingeniería de papel que recrean los platillos clásicos e icónicos de TAGERS."
+          }
+        ];
+
+        activeItems.forEach(item => {
+          const card = document.createElement('div');
+          card.className = "p-3.5 rounded-2xl bg-white border border-stone-200/80 shadow-xs flex items-start gap-3 hover:border-tagers-olive/60 transition";
+          card.innerHTML = `
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-sm shrink-0 ${item.iconColor}">
+              <i class="${item.icon} text-base"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[9px] font-bold uppercase text-tagers-olive tracking-wider">${item.category}</span>
+                <span class="text-[9px] font-semibold px-2 py-0.5 rounded bg-tagers-cream text-stone-700">${item.badge}</span>
+              </div>
+              <h5 class="text-xs font-bold text-stone-900 leading-tight mt-0.5">${item.title}</h5>
+              <p class="text-[10px] text-stone-500 leading-snug mt-1">${item.desc}</p>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      } else {
+        // Render Passive Experience
+        if (title) title.textContent = "Experiencia Pasiva en Parque";
+        if (subtitle) subtitle.textContent = "Actividades autónomas: avistamiento silencioso, audio-guía y diario digital.";
+        if (indicator) {
+          indicator.textContent = "MODO PASIVO";
+          indicator.className = "text-[9px] font-bold px-2 py-0.5 rounded-full bg-stone-200 text-stone-600";
+        }
+        if (icon) icon.className = "fa-solid fa-seedling text-tagers-plum";
+
+        POPUP_ACTIVITIES.passive.forEach(item => {
+          const card = document.createElement('div');
+          card.className = "p-3 rounded-2xl bg-white/90 border border-stone-200/80 shadow-xs flex items-start gap-3 hover:border-tagers-plum/50 transition";
+          card.innerHTML = `
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-sm shrink-0 ${item.iconColor}">
+              <i class="${item.icon}"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[9px] font-bold uppercase text-tagers-plum tracking-wider">${item.category}</span>
+                <span class="text-[9px] font-semibold px-2 py-0.5 rounded bg-stone-100 text-stone-600">${item.badge}</span>
+              </div>
+              <h5 class="text-xs font-bold text-stone-900 leading-tight mt-0.5">${item.title}</h5>
+              <p class="text-[10px] text-stone-500 leading-snug mt-1">${item.desc}</p>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+    }
+
+    // --- Interactive Map Zoom / Focus on Bird Parcel (3.0x Ultra Detalle) ---
+    function applyMapZoom(hotspotId) {
+      const mapTarget = document.getElementById('map-zoom-target');
+      const resetBtn = document.getElementById('btn-reset-map-zoom');
+      const focusBtn = document.getElementById('btn-focus-parcel');
+      const focusText = document.getElementById('btn-focus-parcel-text');
+      if (!mapTarget) return;
+
+      const coords = MAP_STATION_COORDS[hotspotId] || { scale: 3.0, x: 0, y: 0 };
+      mapTarget.style.transform = `scale(${coords.scale}) translate(${coords.x}px, ${coords.y}px)`;
+      appState.isMapZoomed = true;
+
+      if (resetBtn) {
+        resetBtn.classList.remove('opacity-0', 'pointer-events-none');
+        resetBtn.classList.add('opacity-100', 'pointer-events-auto');
+      }
+
+      // Update and show dynamic parcel focus button
+      if (focusBtn && focusText) {
+        let name = "Parcela";
+        if (hotspotId === 7) {
+          name = "Pop-Up";
+        } else {
+          const bird = BIRDS_DATA.find(b => b.id === hotspotId);
+          if (bird) name = bird.name;
+        }
+        focusText.textContent = `🔍 Ver a ${name}`;
+        focusBtn.classList.remove('opacity-0', 'pointer-events-none');
+        focusBtn.classList.add('opacity-100', 'pointer-events-auto');
+      }
+    }
+
+    function resetMapZoom() {
+      const mapTarget = document.getElementById('map-zoom-target');
+      const resetBtn = document.getElementById('btn-reset-map-zoom');
+      if (mapTarget) {
+        mapTarget.style.transform = 'scale(1) translate(0px, 0px)';
+      }
+      appState.isMapZoomed = false;
+
+      if (resetBtn) {
+        resetBtn.classList.add('opacity-0', 'pointer-events-none');
+        resetBtn.classList.remove('opacity-100', 'pointer-events-auto');
+      }
+    }
+
+    function focusCurrentParcel() {
+      if (appState.selectedHotspotId) {
+        applyMapZoom(appState.selectedHotspotId);
+      } else {
+        applyMapZoom(1);
+      }
+    }
+
+    // --- Hotspot Selection & Bottom Sheet Logic ---
+    function selectHotspot(id) {
+      appState.selectedHotspotId = id;
+      const sheet = document.getElementById('hotspot-detail-sheet');
+
+      // Trigger the targeted smooth zoom animation to bird's green parcel (3.0x)
+      applyMapZoom(id);
+
+      if (id === 7) {
+        // Point #7 is the Central Pop-Up
+        document.getElementById('sheet-badge-id').textContent = "Punto Central #7";
+        document.getElementById('sheet-badge-id').className = "px-2 py-0.5 rounded-md text-[10px] font-bold bg-tagers-terracotta text-white";
+        document.getElementById('sheet-title').textContent = "Pop-Up TAGERS";
+        document.getElementById('sheet-clue').textContent = "Horario: Jueves a Domingo de 14:00 a 18:00 hrs. Espacio creativo con muro de recuerdos, dinámicas con pirinola y arte en papel.";
+        document.getElementById('sheet-status-tag').textContent = appState.isPopupOpen ? "Abierta Ahora" : "Modo Pasivo (Cerrada)";
+        document.getElementById('sheet-status-tag').className = appState.isPopupOpen ? "px-2 py-0.5 rounded-md text-[10px] font-bold bg-tagers-olive/20 text-tagers-olive" : "px-2 py-0.5 rounded-md text-[10px] font-bold bg-stone-100 text-stone-600";
+        document.getElementById('sheet-distance').textContent = "0 m (Parque Tlacoquemécatl)";
+        document.getElementById('sheet-bird-icon').className = "fa-solid fa-mug-hot text-tagers-terracotta";
+
+        document.getElementById('sheet-action-container').innerHTML = `
+          <button onclick="switchTab('tab-popup'); closeHotspotSheet();" class="col-span-2 bg-tagers-terracotta hover:bg-tagers-terracotta/90 text-white font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2 shadow-md transition">
+            <i class="fa-solid fa-compass-drafting"></i> Ver Horarios & Actividades de la Pop-Up
+          </button>
+        `;
+      } else {
+        // Birds 1 to 6
+        const bird = BIRDS_DATA.find(b => b.id === id);
+        if (!bird) return;
+
+        document.getElementById('sheet-badge-id').textContent = `Pajarito #${bird.id}`;
+        document.getElementById('sheet-badge-id').className = "px-2 py-0.5 rounded-md text-[10px] font-bold bg-tagers-plum text-white";
+        document.getElementById('sheet-title').textContent = bird.name;
+        document.getElementById('sheet-clue').innerHTML = `<em>"${bird.clue}"</em>`;
+        document.getElementById('sheet-distance').textContent = bird.distance;
+        document.getElementById('sheet-bird-icon').className = bird.discovered ? "fa-solid fa-feather text-tagers-olive" : "fa-solid fa-dove text-tagers-plum";
+
+        const statusTag = document.getElementById('sheet-status-tag');
+        if (bird.discovered) {
+          statusTag.textContent = "Descubierto ✨";
+          statusTag.className = "px-2 py-0.5 rounded-md text-[10px] font-bold bg-tagers-olive/20 text-tagers-olive";
+          document.getElementById('sheet-action-container').innerHTML = `
+            <button onclick="openCameraModal()" class="col-span-2 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition">
+              <i class="fa-solid fa-camera-rotate"></i> Actualizar Fotografía
+            </button>
+          `;
+        } else {
+          statusTag.textContent = "Pendiente de captura";
+          statusTag.className = "px-2 py-0.5 rounded-md text-[10px] font-bold bg-stone-100 text-stone-600";
+          document.getElementById('sheet-action-container').innerHTML = `
+            <button onclick="openCameraModal()" class="col-span-2 bg-tagers-terracotta hover:bg-tagers-terracotta/90 text-white font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2 shadow-md transition">
+              <i class="fa-solid fa-camera"></i> Validar / Capturar Pajarito
+            </button>
+          `;
+        }
+      }
+
+      sheet.classList.remove('translate-y-full');
+    }
+
+    function closeHotspotSheet() {
+      const sheet = document.getElementById('hotspot-detail-sheet');
+      if (sheet) {
+        sheet.classList.add('translate-y-full');
+      }
+    }
+
+    function openClosestBird() {
+      const undiscovered = BIRDS_DATA.find(b => !b.discovered);
+      if (undiscovered) {
+        selectHotspot(undiscovered.id);
+      } else {
+        selectHotspot(7); // Go to Pop-up if all done
+      }
+    }
+
+    // --- Onboarding dismiss & User Rewards Mode ---
+    function dismissOnboarding() {
+      const modal = document.getElementById('modal-onboarding');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => modal.classList.add('hidden'), 300);
+    }
+
+    function connectRewardsAccount() {
+      appState.userIsRewardsMember = true;
+      appState.userPoints = Math.max(appState.userPoints, 250);
+      updateUserHeader();
+    }
+
+    function toggleUserRewardsState() {
+      appState.userIsRewardsMember = !appState.userIsRewardsMember;
+      updateUserHeader();
+    }
+
+    function updateUserHeader() {
+      const label = document.getElementById('user-role-label');
+      const pointsLabel = document.getElementById('user-points-label');
+      const rewBadge = document.getElementById('adventure-reward-points-badge');
+
+      if (appState.userIsRewardsMember) {
+        label.textContent = "TAGERS Member";
+        label.classList.add('text-tagers-mustard');
+      } else {
+        label.textContent = "Invitado";
+        label.classList.remove('text-tagers-mustard');
+      }
+      pointsLabel.textContent = `${appState.userPoints} pts`;
+      if (rewBadge) rewBadge.innerHTML = `<i class="fa-solid fa-coins text-tagers-mustard"></i> ${appState.userPoints} Puntos`;
+    }
+
+    // --- Photo & Discovery Validation Simulation ---
+    function openCameraModal() {
+      if (!appState.selectedHotspotId || appState.selectedHotspotId === 7) return;
+      
+      const bird = BIRDS_DATA.find(b => b.id === appState.selectedHotspotId);
+      document.getElementById('camera-modal-title').textContent = `Fotografiar a ${bird.name}`;
+      
+      // Reset camera preview
+      const previewEmpty = document.getElementById('camera-preview-empty');
+      const capturedImg = document.getElementById('camera-captured-img');
+      const confirmBtn = document.getElementById('btn-confirm-capture');
+
+      previewEmpty.classList.remove('hidden');
+      capturedImg.classList.add('hidden');
+      capturedImg.src = "";
+      confirmBtn.disabled = true;
+      confirmBtn.className = "w-full bg-stone-300 text-stone-500 font-bold py-3 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-2 cursor-not-allowed";
+
+      document.getElementById('modal-camera').classList.remove('hidden');
+    }
+
+    function closeCameraModal() {
+      document.getElementById('modal-camera').classList.add('hidden');
+    }
+
+    // Simulated photography capture
+    function triggerPhotoSimulation() {
+      const bird = BIRDS_DATA.find(b => b.id === appState.selectedHotspotId);
+      const canvas = document.createElement('canvas');
+      canvas.width = 400;
+      canvas.height = 400;
+      const ctx = canvas.getContext('2d');
+
+      // Draw stylized placeholder photo matching bird color
+      ctx.fillStyle = '#FCF0E6';
+      ctx.fillRect(0, 0, 400, 400);
+
+      // Nature foliage background
+      ctx.fillStyle = '#8F993E';
+      ctx.beginPath();
+      ctx.arc(200, 420, 240, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bird avatar representation
+      ctx.fillStyle = '#5A2D3F';
+      ctx.beginPath();
+      ctx.arc(200, 180, 70, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eye
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(225, 165, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#000000';
+      ctx.beginPath();
+      ctx.arc(228, 165, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Beak
+      ctx.fillStyle = '#F9B233';
+      ctx.beginPath();
+      ctx.moveTo(260, 175);
+      ctx.lineTo(290, 185);
+      ctx.lineTo(260, 195);
+      ctx.closePath();
+      ctx.fill();
+
+      // Watermark
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 16px Merriweather';
+      ctx.fillText(`TAGERS CDMX · ${bird ? bird.name : 'Hallazgo'}`, 24, 370);
+
+      const generatedUrl = canvas.toDataURL('image/png');
+      displayPhotoPreview(generatedUrl);
+    }
+
+    function handleRealImageUpload(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          displayPhotoPreview(e.target.result);
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function displayPhotoPreview(url) {
+      appState.tempCapturedPhoto = url;
+      const previewEmpty = document.getElementById('camera-preview-empty');
+      const capturedImg = document.getElementById('camera-captured-img');
+      const confirmBtn = document.getElementById('btn-confirm-capture');
+
+      previewEmpty.classList.add('hidden');
+      capturedImg.src = url;
+      capturedImg.classList.remove('hidden');
+
+      confirmBtn.disabled = false;
+      confirmBtn.className = "w-full bg-tagers-terracotta hover:bg-tagers-terracotta/90 text-white font-bold py-3 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-2 cursor-pointer";
+    }
+
+    function confirmDiscovery() {
+      const bird = BIRDS_DATA.find(b => b.id === appState.selectedHotspotId);
+      if (!bird) return;
+
+      const wasAlreadyDiscovered = bird.discovered;
+      bird.discovered = true;
+      bird.photoUrl = appState.tempCapturedPhoto;
+
+      if (!wasAlreadyDiscovered) {
+        appState.userPoints += 30; // +30 pts per bird found
+        appState.metrics.qrScans += 1;
+      }
+
+      updateUserHeader();
+      updateProgressCounters();
+      renderBirdList();
+      renderMiniBirdStatus();
+      closeCameraModal();
+      closeHotspotSheet();
+
+      // Open Success celebration modal
+      document.getElementById('success-bird-name').textContent = bird.name;
+      const foundCount = BIRDS_DATA.filter(b => b.discovered).length;
+      document.getElementById('success-progress-summary').textContent = `${foundCount} de 6 pajaritos encontrados`;
+      document.getElementById('modal-success').classList.remove('hidden');
+    }
+
+    function closeSuccessModal() {
+      document.getElementById('modal-success').classList.add('hidden');
+    }
+
+    // --- Progress & Collection Renderers ---
+    function updateProgressCounters() {
+      const foundCount = BIRDS_DATA.filter(b => b.discovered).length;
+      const total = BIRDS_DATA.length;
+      const percentage = Math.round((foundCount / total) * 100);
+
+      // HUD values
+      const hudCount = document.getElementById('hud-found-count');
+      const hudTitle = document.getElementById('hud-status-title');
+      const hudSub = document.getElementById('hud-status-subtitle');
+      if (hudCount) hudCount.textContent = foundCount;
+
+      if (foundCount === 0) {
+        if (hudTitle) hudTitle.textContent = "Aventura Iniciada";
+        if (hudSub) hudSub.textContent = "Toca un pajarito en el mapa para buscarlo";
+      } else if (foundCount < 6) {
+        if (hudTitle) hudTitle.textContent = `¡Excelente! Llevas ${foundCount} de 6`;
+        if (hudSub) hudSub.textContent = `Te faltan ${6 - foundCount} para tu 15% OFF`;
+      } else {
+        if (hudTitle) hudTitle.textContent = "¡Completaste la Bitácora! 🎉";
+        if (hudSub) hudSub.textContent = "Cupón 15% desbloqueado en Recompensas";
+        // Notify badge on navigation tab
+        document.getElementById('nav-rewards-badge').classList.remove('hidden');
+      }
+
+      // Adventure Screen
+      const advPercent = document.getElementById('adventure-percentage-text');
+      const advBar = document.getElementById('adventure-progress-bar');
+      const advText = document.getElementById('adventure-progress-text');
+      if (advPercent) advPercent.textContent = `${percentage}%`;
+      if (advBar) advBar.style.width = `${percentage}%`;
+      if (advText) {
+        advText.textContent = foundCount === 6 
+          ? "¡Felicidades! Has completado la colección del parque. Presenta tu cupón en caja."
+          : `Has avistado ${foundCount} de 6 especies representativas en el parque Tlacoquemécatl.`;
+      }
+
+      // Main Coupon lock state
+      const couponLockIcon = document.getElementById('coupon-lock-icon');
+      const couponStatusText = document.getElementById('coupon-status-text');
+      if (foundCount >= 6) {
+        couponLockIcon.className = "fa-solid fa-unlock text-tagers-mustard";
+        couponStatusText.textContent = "¡Cupón 100% ACTIVO! Escanea el QR al ordenar";
+        couponStatusText.classList.add('text-tagers-mustard', 'font-bold');
+      } else {
+        couponLockIcon.className = "fa-solid fa-lock text-stone-400";
+        couponStatusText.textContent = `Encuentra ${6 - foundCount} pajaritos más para desbloquear`;
+      }
+    }
+
+    function renderMiniBirdStatus() {
+      const container = document.getElementById('bird-status-mini-row');
+      if (!container) return;
+      container.innerHTML = '';
+
+      BIRDS_DATA.forEach(bird => {
+        const item = document.createElement('div');
+        item.className = "flex flex-col items-center gap-1 cursor-pointer";
+        item.onclick = () => {
+          switchTab('tab-map');
+          selectHotspot(bird.id);
+        };
+
+        const circleClass = bird.discovered
+          ? "w-8 h-8 rounded-full bg-tagers-olive text-white flex items-center justify-center font-bold text-xs shadow-sm border border-white"
+          : "w-8 h-8 rounded-full bg-stone-200 text-stone-400 flex items-center justify-center font-bold text-xs border border-dashed border-stone-300";
+
+        item.innerHTML = `
+          <div class="${circleClass}">
+            ${bird.discovered ? '<i class="fa-solid fa-check text-[10px]"></i>' : bird.id}
+          </div>
+          <span class="text-[9px] font-bold text-stone-600">#${bird.id}</span>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function renderBirdList() {
+      const container = document.getElementById('birds-list-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      BIRDS_DATA.forEach(bird => {
+        const card = document.createElement('div');
+        card.className = "bg-white p-3.5 rounded-2xl border border-stone-200/80 shadow-sm flex items-center justify-between";
+
+        const badgeBg = bird.discovered ? "bg-tagers-olive text-white" : "bg-stone-100 text-stone-400";
+        const iconSymbol = bird.discovered ? "fa-feather text-tagers-olive" : "fa-dove text-stone-400";
+
+        card.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-tagers-cream flex items-center justify-center text-sm border border-stone-200">
+              <i class="fa-solid ${iconSymbol}"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.2 rounded text-[9px] font-bold ${badgeBg}">#${bird.id}</span>
+                <span class="text-xs font-bold text-stone-900">${bird.name}</span>
+              </div>
+              <p class="text-[10px] text-stone-500 line-clamp-1 mt-0.5">${bird.clue}</p>
+            </div>
+          </div>
+
+          <button onclick="switchTab('tab-map'); selectHotspot(${bird.id});" class="text-xs font-bold px-2.5 py-1.5 rounded-xl border border-stone-200 hover:bg-stone-50 transition text-stone-700">
+            ${bird.discovered ? 'Ver' : 'Buscar'}
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // --- Physical Check-In at Pop-Up ---
+    function checkInPopupVisit() {
+      if (appState.popupCheckedIn) {
+        alert("¡Ya has registrado tu visita a la Pop-Up hoy!");
+        return;
+      }
+      appState.popupCheckedIn = true;
+      appState.userPoints += 100; // +100 pts per Pop-Up visit
+      appState.metrics.popupVisits += 1;
+      updateUserHeader();
+
+      const btn = document.getElementById('btn-checkin-popup');
+      btn.className = "w-full bg-stone-200 text-stone-600 font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 cursor-default";
+      btn.innerHTML = '<i class="fa-solid fa-circle-check text-tagers-olive"></i> ¡Visita registrada (+100 pts)!';
+    }
+
+    function saveToRewardsWallet() {
+      if (!appState.userIsRewardsMember) {
+        connectRewardsAccount();
+        alert("¡Tu cuenta TAGERS Rewards ha sido vinculada y el Cupón 15% OFF ha sido guardado exitosamente!");
+      } else {
+        alert("¡Cupón 15% guardado en tu TAGERS Rewards Pass de Apple Wallet / Google Wallet!");
+      }
+    }
+
+    // --- Demo Toolbar and Cheats for Quick Testing ---
+    function simulateQrCode(targetId) {
+      if (!targetId) return;
+      switchTab('tab-map');
+      selectHotspot(targetId);
+      if (targetId >= 1 && targetId <= 6) {
+        openCameraModal();
+      }
+    }
+
+    function cheatCompleteAll() {
+      BIRDS_DATA.forEach(b => {
+        b.discovered = true;
+        b.photoUrl = "simulated_photo";
+      });
+      appState.userPoints = 180 + (appState.popupCheckedIn ? 100 : 0);
+      updateUserHeader();
+      updateProgressCounters();
+      renderBirdList();
+      renderMiniBirdStatus();
+      switchTab('tab-rewards');
+    }
+
+    function resetDemoData() {
+      BIRDS_DATA.forEach(b => {
+        b.discovered = false;
+        b.photoUrl = null;
+      });
+      appState.userPoints = 0;
+      appState.popupCheckedIn = false;
+      updateUserHeader();
+      updateProgressCounters();
+      renderBirdList();
+      renderMiniBirdStatus();
+
+      toggleAdminModal(false);
+      switchTab('tab-map');
+      resetMapZoom();
+    }
+
+    // --- BI & Admin Modal Logic ---
+    function toggleAdminModal(show) {
+      const modal = document.getElementById('modal-admin-bi');
+      if (show) {
+        // Refresh metrics display
+        document.getElementById('metric-qr-scans').textContent = appState.metrics.qrScans.toLocaleString();
+        document.getElementById('metric-unique-users').textContent = appState.metrics.uniqueUsers.toLocaleString();
+        document.getElementById('metric-popup-visits').textContent = appState.metrics.popupVisits.toLocaleString();
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function changeDistrict(newDistrict) {
+      appState.district = newDistrict;
+      document.getElementById('header-district-text').textContent = `${newDistrict} · Quedan 5 días`;
+    }
+  </script>
+<!-- END: Interactive JavaScript Logic -->
+</body></html>

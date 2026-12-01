@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tagers-plum: #5A2D3F;
+  --color-tagers-darkplum: #3e1d2a;
+  --color-tagers-olive: #8F993E;
+  --color-tagers-mustard: #F9B233;
+  --color-tagers-terracotta: #C84630;
+  --color-tagers-cream: #FCF0E6;
+  --color-tagers-softblue: #A5BDD2;
+  --color-tagers-mauve: #894B52;
+
+  --font-serif: "Merriweather", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-warm: 0 10px 25px -5px rgba(90, 45, 63, 0.15), 0 8px 10px -6px rgba(90, 45, 63, 0.1);
+  --shadow-floating: 0 20px 30px -10px rgba(90, 45, 63, 0.25);
+}
+
+@keyframes gentle-flutter {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.86);
+    opacity: 0;
+  }
+  80% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-flutter {
+  animation: gentle-flutter 3.5s ease-in-out infinite;
+}
+
+.animate-pop {
+  animation: badge-pop 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+#map-zoom-target {
+  transition: transform 0.72s cubic-bezier(0.25, 1, 0.5, 1);
+  transform-origin: center center;
+  will-change: transform;
+}
